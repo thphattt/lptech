@@ -1,0 +1,428 @@
+@import "tailwindcss";
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   Token — cổng duy nhất vào phần nhìn.
+   Nguồn: ../../../tokens.css (design.md là ràng buộc, không phải gợi ý).
+   Mọi giá trị dưới đây đã kiểm tương phản trên CẢ HAI nền:
+   #000000 (đỉnh hero, dưới fold) và #474F7A (composite sương ở đáy hero).
+   Thiếu giá trị nào thì thêm token mới, đừng viết thẳng vào component.
+   ═══════════════════════════════════════════════════════════════════════════ */
+
+:root {
+  /* ---- Core ---- */
+  --background: #000000;
+  --foreground: #ffffff;
+
+  /* --font-inter / --font-newsreader do next/font gán trong layout */
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, "Segoe UI", sans-serif;
+  --font-display: "Instrument Serif", ui-serif, Georgia, serif;
+
+  /* ---- Scrim hero — thay chỗ lớp sương từ 28/07/2026 (ADR-15) ----
+     Prism là trường màu động, không có nền cố định nào để bảo đảm tương phản.
+     Scrim này là thứ DUY NHẤT giữ chữ đọc được.
+
+     PHẲNG ĐỀU, không phải gradient. Lớp che có chỗ đậm chỗ nhạt thì mắt đọc
+     ra nó như một vật thể — thành vệt tối giữa màn hình. Che đều thì không
+     còn hình dạng nào để thấy, chỉ làm Prism trầm xuống.
+
+     Cơ sở tính (trường hợp xấu nhất: pixel Prism sáng nhất là trắng):
+       0.58 → nền #6B6B6B → chữ trắng 5,3:1 · --ink-88 4,5:1
+       0.45 → nền #8C8C8C → chữ trắng 3,4:1
+
+     Đang dùng 0.45 kèm bóng đổ ôm chữ (--halo-*). Ở mức này heading 64px
+     vẫn đạt AA vì chữ lớn chỉ cần 3:1, còn tagline 10–11px thì con số chính
+     thức thiếu (3,4 so với 4,5 mà chữ nhỏ đòi hỏi) — phần thiếu do bóng đổ
+     gánh, mà WCAG không tính bóng đổ. Muốn không còn khoảng thiếu nào thì
+     đưa về 0.54. */
+  --scrim-hero: rgba(0, 0, 0, 0.50);
+
+  /* ---- Bóng đổ ôm chữ ----
+     Bám theo hình chữ nên không tạo mảng tối cho mắt nhận ra như scrim
+     gradient. Lớp tight giữ mép chữ tách khỏi nền; lớp soft dựng quầng rộng
+     để chữ không "dính" vào vùng sáng của Prism. */
+  --halo-tight: 0 0 2px rgba(0, 0, 0, 0.75);
+  --halo-soft: 0 1px 8px rgba(0, 0, 0, 0.55);
+
+  /* ---- Ink: ám lạnh theo sương ---- */
+  --ink-100: #ffffff; /* 21,00 trên đen · 7,83 trên sương */
+  --ink-88: #e8eaf6; /* 17,53 · 6,54 */
+  --ink-72: #c9cce0; /* 13,20 · 4,92 — mức chữ phụ THẤP NHẤT dùng trong hero */
+  --ink-52: #9ba0bc; /*  8,15 · 3,04 — chỉ trên nền đen phẳng */
+  --ink-38: #6e7490; /*  4,56 · 1,70 — TUYỆT ĐỐI không đặt lên sương */
+
+  /* ---- Accent: periwinkle, nâng từ indigo của chính lớp sương ---- */
+  --accent: #c3c5ff; /* chữ, viền focus — đạt AA trên cả hai nền */
+  --accent-dim: #8b8df7; /* viền, nền fill — không dùng cho chữ */
+  --accent-core: #6366f1; /* indigo gốc — chỉ trang trí, không bao giờ là chữ */
+
+  /* ---- Glass ---- */
+  --glass-fill: rgba(255, 255, 255, 0.01);
+  --glass-fill-pill: rgba(255, 255, 255, 0.04);
+  --glass-inset: rgba(255, 255, 255, 0.1);
+  --glass-blur: 4px;
+  --glass-blur-pill: 16px;
+
+  /* ---- Hairline: hai mức, chọn theo vùng ---- */
+  --line-hero: rgba(255, 255, 255, 0.18); /* trong vùng sương */
+  --line-hero-strong: rgba(255, 255, 255, 0.3);
+  --line-flat: rgba(255, 255, 255, 0.09); /* nền đen phẳng, dưới fold */
+
+  /* ---- Headline gradient ---- */
+  --title-fill: linear-gradient(
+    180deg,
+    #ffffff 0%,
+    rgba(240, 242, 252, 0.95) 50%,
+    rgba(216, 220, 242, 0.72) 100%
+  );
+
+  /* ---- Type ---- */
+  --text-hero: 2.25rem;
+  --text-hero-lg: 64px;
+  --text-h2: clamp(1.75rem, 3vw + 0.5rem, 2.5rem);
+  --text-h3: 1.25rem;
+  --text-base: 1rem;
+  --text-sm: 0.9375rem;
+  --text-xs: 0.8125rem;
+  --text-tag: 10px;
+  --text-tag-lg: 11px;
+
+  --tracking-tag: 0.2em;
+  --tracking-title: -0.01em;
+  --tracking-body: -0.01em;
+
+  /* Tiếng Việt xếp hai dấu trên cap height (ế ộ ữ ằ ợ). 1,1 cắt mất — 1,18 là sàn. */
+  --leading-title: 1.18;
+  --leading-body: 1.65;
+
+  /* ---- Motion ---- */
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --dur-morph: 200ms;
+  --dur-hover: 300ms;
+  --dur-enter: 700ms;
+  --dur-title: 1000ms;
+  --delay-tag: 100ms;
+  --delay-cta: 400ms;
+  --delay-demo: 800ms;
+  --typewriter-step: 60ms;
+
+  /* ---- Radius / space ---- */
+  --radius-pill: 9999px;
+  --radius-card: 16px;
+  --space-xs: 0.5rem;
+  --space-sm: 0.75rem;
+  --space-md: 1rem;
+  --space-lg: 1.5rem;
+  --space-xl: 2.5rem;
+  --space-2xl: 4rem;
+  --space-3xl: 6rem;
+
+  --z-nav: 20;
+  --measure: 62ch;
+}
+
+/* Font display gán theo locale — Instrument Serif không có glyph tiếng Việt
+   (không có subset vi_Latn, thiếu dải U+1EA0–U+1EF9). */
+html:lang(vi) {
+  --font-display: var(--font-newsreader), ui-serif, Georgia, serif;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --dur-morph: 1ms;
+    --dur-hover: 120ms;
+    --dur-enter: 1ms;
+    --dur-title: 1ms;
+    --delay-tag: 0ms;
+    --delay-cta: 0ms;
+    --delay-demo: 0ms;
+    --typewriter-step: 0ms;
+  }
+}
+
+/* ── Đưa token vào Tailwind để dùng được dạng utility (text-ink-72, …) ── */
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-ink-100: var(--ink-100);
+  --color-ink-88: var(--ink-88);
+  --color-ink-72: var(--ink-72);
+  --color-ink-52: var(--ink-52);
+  --color-ink-38: var(--ink-38);
+  --color-accent: var(--accent);
+  --color-accent-dim: var(--accent-dim);
+  --color-accent-core: var(--accent-core);
+  --color-line-hero: var(--line-hero);
+  --color-line-flat: var(--line-flat);
+
+  --font-sans: var(--font-sans);
+  --font-display: var(--font-display);
+
+  --radius-card: var(--radius-card);
+  --radius-pill: var(--radius-pill);
+
+  --ease-out: var(--ease-out);
+}
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   Base
+   ═══════════════════════════════════════════════════════════════════════════ */
+
+@layer base {
+  /* Không cuộn ngang, ở mọi bề rộng. clip chứ không hidden — hidden trên html
+     làm hỏng position: sticky. */
+  html,
+  body {
+    overflow-x: clip;
+  }
+
+  body {
+    background-color: var(--background);
+    color: var(--foreground);
+    font-family: var(--font-sans);
+    letter-spacing: var(--tracking-body);
+    -webkit-font-smoothing: antialiased;
+  }
+
+  ::selection {
+    background: #ffffff;
+    color: #000000;
+  }
+
+  /* Vòng focus xuất hiện tức thì, không bao giờ transition. */
+  :where(a, button, input, textarea, select, [tabindex]):focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 3px;
+  }
+
+  /* Heading tiếng Việt: dấu vượt cap height, cần chỗ thở. */
+  h1,
+  h2,
+  h3 {
+    line-height: var(--leading-title);
+    letter-spacing: -0.015em;
+    overflow-wrap: anywhere;
+  }
+}
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   Liquid glass — phải là class CSS, không phải utility Tailwind.
+   `mask-composite` không có utility tương ứng.
+   ═══════════════════════════════════════════════════════════════════════════ */
+
+.liquid-glass {
+  position: relative;
+  overflow: hidden;
+  border: none;
+  background: var(--glass-fill);
+  background-blend-mode: luminosity;
+  backdrop-filter: blur(var(--glass-blur));
+  -webkit-backdrop-filter: blur(var(--glass-blur));
+  box-shadow: inset 0 1px 1px var(--glass-inset);
+}
+
+.liquid-glass::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: 1.4px;
+  background: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.45) 0%,
+    rgba(255, 255, 255, 0.15) 20%,
+    rgba(255, 255, 255, 0) 40%,
+    rgba(255, 255, 255, 0) 60%,
+    rgba(255, 255, 255, 0.15) 80%,
+    rgba(255, 255, 255, 0.45) 100%
+  );
+  -webkit-mask:
+    linear-gradient(#fff 0 0) content-box,
+    linear-gradient(#fff 0 0);
+  /* Bản chuẩn bắt buộc phải có, không chỉ để cho đẹp: thiếu nó thì Firefox
+     không cắt mask, lớp gradient phủ kín cả pill thay vì chỉ còn viền. */
+  mask:
+    linear-gradient(#fff 0 0) content-box,
+    linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  pointer-events: none;
+}
+
+.glass-pill {
+  border-radius: var(--radius-pill);
+  background: var(--glass-fill-pill);
+  backdrop-filter: blur(var(--glass-blur-pill)) saturate(180%);
+  -webkit-backdrop-filter: blur(var(--glass-blur-pill)) saturate(180%);
+  box-shadow: none !important;
+}
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   Nền hero — CHỈ trong hero. Cả trang đúng một vệt sáng ở đúng một chỗ.
+   Thêm nền động thứ hai ở section khác là rơi sang thẩm mỹ "AI tạo ra".
+
+     z-0  .prism-layer   Prism (WebGL), nạp sau khi trang vẽ xong
+     z-1  .hero-scrim    màn tối — thứ duy nhất giữ chữ đọc được
+     z-10 nội dung
+   ═══════════════════════════════════════════════════════════════════════════ */
+
+.prism-layer {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  opacity: 0;
+  animation: prism-in 1200ms var(--ease-out) 120ms forwards;
+}
+
+.prism-container {
+  position: relative;
+  width: 100%;
+  height: 100%;
+}
+
+@keyframes prism-in {
+  to {
+    opacity: 1;
+  }
+}
+
+/* Không có Prism (tắt chuyển động / saveData / không có WebGL) thì scrim nằm
+   trên nền đen — vô hại, chỉ là đen trên đen. */
+.hero-scrim {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background: var(--scrim-hero);
+}
+
+/* ── Bóng đổ ôm chữ — cho phép scrim mỏng mà chữ vẫn tách khỏi nền ──
+   Dùng cho mọi chữ nằm trong hero. Ngoài hero là nền đen phẳng, không cần. */
+
+.text-halo {
+  text-shadow:
+    var(--halo-tight),
+    var(--halo-soft);
+}
+
+/* Heading dùng background-clip: text nên text-shadow không ăn — bóng sẽ nằm
+   dưới lớp nền bị cắt và không thấy gì. drop-shadow của filter thì lấy theo
+   alpha của kết quả đã render, nên ôm đúng hình chữ. */
+.title-halo {
+  filter: drop-shadow(0 0 3px rgba(0, 0, 0, 0.6))
+    drop-shadow(0 2px 14px rgba(0, 0, 0, 0.45));
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .prism-layer {
+    animation: none;
+    opacity: 0;
+  }
+}
+
+/* Heading đổ gradient. padding-block-start để hộp background-clip bao hết dấu. */
+.title-gradient {
+  background: var(--title-fill);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  padding-block-start: 0.1em;
+}
+
+html:lang(vi) .title-gradient {
+  font-variation-settings: "opsz" 72;
+}
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   Motion — trượt lên kèm mờ dần, chỉ chạy MỘT LẦN khi tải.
+   Không fade-up theo scroll: trang phải đứng yên sau khi vào.
+   ═══════════════════════════════════════════════════════════════════════════ */
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes rise-sm {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes drop-in {
+  from {
+    opacity: 0;
+    transform: translateY(-20px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes pop {
+  from {
+    opacity: 0;
+    transform: scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.anim-nav {
+  opacity: 0;
+  animation: drop-in 600ms var(--ease-out) forwards;
+}
+
+.anim-tagline {
+  opacity: 0;
+  animation: rise-sm 600ms var(--ease-out) var(--delay-tag) forwards;
+}
+
+.anim-title {
+  opacity: 0;
+  animation: rise var(--dur-title) var(--ease-out) forwards;
+}
+
+.anim-cta {
+  opacity: 0;
+  animation: rise var(--dur-enter) var(--ease-out) var(--delay-cta) forwards;
+}
+
+.anim-demo {
+  opacity: 0;
+  animation: rise-sm var(--dur-enter) var(--ease-out) var(--delay-demo) forwards;
+}
+
+.anim-morph {
+  animation: pop var(--dur-morph) var(--ease-out);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .anim-nav,
+  .anim-tagline,
+  .anim-title,
+  .anim-cta,
+  .anim-demo {
+    animation-duration: 1ms;
+    animation-delay: 0ms;
+    transform: none;
+  }
+
+  .anim-morph {
+    animation: none;
+  }
+}
