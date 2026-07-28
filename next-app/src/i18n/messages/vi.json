@@ -1,0 +1,31 @@
+{
+  "site": {
+    "name": "lptech",
+    "tagline": "Công ty phát triển phần mềm · Việt Nam"
+  },
+  "nav": {
+    "services": "Dịch vụ",
+    "caseStudies": "Dự án",
+    "process": "Quy trình",
+    "contact": "Liên hệ",
+    "cta": "Nhận tư vấn",
+    "skipToContent": "Bỏ qua, tới nội dung chính"
+  },
+  "hero": {
+    "title": "Phần mềm dựng riêng cho cách bạn vận hành",
+    "titleLineBreakAfter": "Phần mềm dựng riêng cho",
+    "cta": "Nhận tư vấn miễn phí",
+    "emailLabel": "Địa chỉ email",
+    "emailPlaceholder": "Nhập email để nhận tư vấn",
+    "emailSubmitted": "Chúng tôi sẽ liên hệ qua email",
+    "submit": "Gửi",
+    "secondary": "Xem cách chúng tôi làm việc"
+  },
+  "footer": {
+    "statement": "Bắt đầu bằng một cuộc trò chuyện, không phải một bản báo giá.",
+    "privacy": "Chính sách bảo mật",
+    "terms": "Điều khoản",
+    "location": "Hà Nội · Việt Nam",
+    "copyright": "© {year} lptech"
+  }
+}

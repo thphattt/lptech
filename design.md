@@ -1,0 +1,198 @@
+# Hệ thiết kế — Website lptech
+
+**Phiên bản:** 2.0 · 27/07/2026 · **Trạng thái: ĐÃ CHỐT** — chủ dự án duyệt ngày 27/07/2026
+**Token:** [tokens.css](./tokens.css) · **Xem thử:** [design-preview.html](./design-preview.html)
+**Ràng buộc kỹ thuật:** [KIEN-TRUC-HE-THONG.md](./KIEN-TRUC-HE-THONG.md)
+
+> Nguồn sự thật cho phần nhìn. Mọi màu và mọi `font-family` gọi qua token trong `tokens.css`. Thiếu giá trị nào thì thêm token mới, đừng viết thẳng vào component.
+
+---
+
+## 1. Độ trung thành với DNA gốc
+
+Hệ này bám sát bản spec bạn đưa. **Giữ nguyên:** nền `#000000` · hero `100svh` · navbar `.liquid-glass` với viền gradient mask · heading gradient `background-clip: text` từ trắng xuống trắng/70 · tagline viết hoa `letter-spacing: 0.2em` · motion trượt lên kèm mờ dần với easing `cubic-bezier(0.16, 1, 0.3, 1)` và các mốc trễ 100/400/800ms · CTA biến hình nút → form với placeholder gõ từng ký tự 60ms, đổi sang icon check rồi tự về sau 4 giây · link "Xem video giới thiệu" · bôi đen chữ nền trắng chữ đen.
+
+Chỉ hai thứ phải đổi, cả hai đều có nguyên nhân cứng.
+
+### 1.1 Font display gán theo locale
+
+Instrument Serif **không có glyph tiếng Việt**. Metadata Google Fonts cho thấy font chỉ có subset `latin` và `latin-ext`; danh sách ngôn ngữ không có `vi_Latn`; dải U+1EA0–U+1EF9 (ế ộ ữ ằ ợ ẩ) không tồn tại. Heading tiếng Việt sẽ rơi về serif hệ thống.
+
+Cách giải là gán font theo ngôn ngữ, không phải thay font toàn site:
+
+```css
+:root      { --font-display: "Instrument Serif", ui-serif, Georgia, serif; }
+html:lang(vi) { --font-display: "Newsreader", ui-serif, Georgia, serif; }
+```
+
+Bản `/en` dùng **Instrument Serif đúng 100%**. Bản `/vi` dùng **Newsreader** — có subset `vietnamese` đầy đủ, có trục optical-size (đẩy lên `opsz 72` cho heading), cùng họ display serif tương phản vừa, gần Instrument Serif hơn Playfair nhiều.
+
+Nếu sau này bạn muốn 100% cả hai bản: Instrument Serif là OFL, mã nguồn ở `github.com/Instrument/instrument-serif`. Thêm bộ dấu tiếng Việt là việc làm font thật — vài ngày cho người biết việc, không phải buổi tối rảnh.
+
+### 1.2 Hero `100svh`, trang cuộn tiếp
+
+Spec gốc là trang teaser một màn hình. Với website công ty thì hero giữ nguyên đúng một màn hình, nhưng **nội dung chạy tiếp bên dưới**. Một trang dừng ở fold có khoảng 30 từ để Google đọc — mục tiêu số một của dự án là xếp hạng cho từ khóa thương mại.
+
+Dùng `100svh` thay `100vh`: trên iOS Safari, `100vh` tính cả thanh địa chỉ nên hero bị tràn và CTA bị đẩy khỏi màn hình.
+
+> Trước đây tôi có nói gradient trên heading làm mờ dấu tiếng Việt. **Điều đó sai** — gradient chạy từ trắng đặc ở trên xuống, mà dấu nằm phía trên, nên dấu nhận đúng phần sáng nhất. Gradient được giữ nguyên.
+
+---
+
+## 2. Nền "Midnight Mist" và bảng màu đi kèm
+
+Nền hero là ba lớp radial neo ở đáy giữa, chồng lên nền `#000000`:
+
+```css
+background-image:
+  radial-gradient(circle at 50% 100%, rgba(70, 85, 110, 0.5)   0%, transparent 60%),
+  radial-gradient(circle at 50% 100%, rgba(99, 102, 241, 0.4)  0%, transparent 70%),
+  radial-gradient(circle at 50% 100%, rgba(181, 184, 208, 0.3) 0%, transparent 80%);
+```
+
+**Thứ tự ba lớp là bắt buộc** — giá trị đầu nằm trên cùng, đảo thứ tự là ra màu khác.
+
+Composite ở tâm đáy cho ra **`#474F7A`**. Đây là con số quyết định toàn bộ bảng màu, vì hero có CTA và link video nằm đúng vùng sáng nhất đó. Mọi giá trị dưới đây đã kiểm trên **cả hai** nền: `#000000` (đỉnh hero, dưới fold) và `#474F7A` (đáy hero).
+
+### Hai thứ vỡ khi lắp nền này, đã sửa
+
+**Accent không dùng được indigo gốc.** `#6366F1` chỉ đạt 1,75:1 trên vùng sáng — không đọc được. Nâng lên periwinkle `#C3C5FF`: 12,75:1 trên đen, 4,76:1 trên sương, đạt AA cả hai. Indigo gốc giữ lại làm `--accent-core`, **chỉ trang trí, không bao giờ là chữ**.
+
+**Hairline trắng 10% biến mất.** Trong vùng sương nó tụt còn 1,30:1. Spec gốc để CTA `border: rgba(255,255,255,0.1)` — mà nút đó nằm ngay đáy hero. Tách làm hai mức: `--line-hero` 18% dùng trong vùng sương, `--line-flat` 9% dùng dưới fold trên nền đen phẳng.
+
+### Bảng ink, ám lạnh theo sương
+
+| Token | Giá trị | Trên `#000` | Trên `#474F7A` |
+|---|---|---|---|
+| `--ink-100` | `#ffffff` | 21,00 | 7,83 |
+| `--ink-88` | `#e8eaf6` | 17,53 | 6,54 |
+| `--ink-72` | `#c9cce0` | 13,20 | 4,92 |
+| `--ink-52` | `#9ba0bc` | 8,15 | 3,04 |
+| `--ink-38` | `#6e7490` | 4,56 | **1,70** |
+
+**Hai luật vùng:**
+
+- Trong hero, mức chữ phụ thấp nhất là `--ink-72`. `--ink-52` chỉ đạt AA-large.
+- `--ink-38` **tuyệt đối không đặt lên sương**. Nó chỉ dành cho meta nhỏ dưới fold, nơi nền là đen phẳng.
+
+### Một cảnh báo, không phải phản đối
+
+Gradient indigo-tím sau chữ là thẩm mỹ bị nhận diện là "AI tạo ra" nhanh nhất. Bản này là phiên bản tốt của mô-típ đó — neo ở đáy, bão hòa thấp, trên nền đen thật — nên nó đọc ra như Vercel/Linear chứ không phải hero tím 2022. Giữ được điều đó nhờ **một quy tắc duy nhất: cả trang chỉ có đúng một vệt sáng, ở đúng một chỗ.** Thêm gradient thứ hai ở section khác là rơi ngay sang phía kia.
+
+Vì thế sương **chỉ nằm trong hero**. Từ fold trở xuống là đen phẳng.
+
+---
+
+## 3. Chữ
+
+**Display:** Instrument Serif (`/en`) · Newsreader (`/vi`), weight 400–500, roman.
+**Body:** Inter 300/400/500/600.
+Hai vai trò, không thêm font thứ ba.
+
+### Ba luật cho tiếng Việt
+
+1. **`line-height` heading không dưới 1,18.** Spec gốc để `1.1`. Với tiếng Anh thì ổn; với ế, ộ, ữ, ằ — hai dấu chồng lên nhau vượt cap height — thì bị cắt hoặc chạm dòng trên. Đây là con số duy nhất trong spec tôi phải đổi ngoài font.
+2. **Thêm `padding-block-start: 0.1em`** trên heading dùng `background-clip: text`. Hộp gradient phải bao được cả phần dấu vượt lên.
+3. **Không `overflow: hidden`** trên khối chứa heading. Dùng `overflow: clip` nếu buộc phải cắt.
+
+Câu kiểm chuẩn, có đủ dấu khó: *"Ngoài đường phố, những chiếc ô tô cũ kỹ vẫn lặng lẽ chờ đợi — hễ trời đổ mưa là ướt sũng."*
+
+**Câu tiếng Việt dài hơn tiếng Anh 15–25%.** Heading vừa khít ở bản EN sẽ xuống ba dòng ở bản VI. Kiểm cả hai locale trước khi chốt mọi thay đổi typography.
+
+---
+
+## 4. Bố cục
+
+**Hero:** `100svh`, căn giữa, video nền `object-fit: cover`, navbar pill nổi bên trên.
+**Nav (N5):** logo + 3 link (ẩn dưới 768px) + 2 hành động. `.liquid-glass` với `::before` viền gradient mask theo đúng spec.
+**Dưới fold:** lưới dịch vụ lệch trục — một ô rộng gấp đôi, không phải ba cột đều. Ba cột đều với icon phía trên là bố cục AI kinh điển.
+**Footer:** một câu tuyên ngôn + liên hệ + link pháp lý. Không dùng bốn cột link kèm hàng icon mạng xã hội.
+
+---
+
+## 5. Motion
+
+Đúng theo spec: navbar `y: -20 → 0` · tagline `y: 10 → 0` trễ 100ms · heading `y: 20 → 0` trong 1000ms · CTA trễ 400ms · link video trễ 800ms. Easing `cubic-bezier(0.16, 1, 0.3, 1)` cho tất cả. Nút ↔ form đổi bằng `scale 0.95 → 1` trong 200ms.
+
+**Chỉ chạy một lần khi tải.** Không fade-up theo scroll ở các section dưới — trang phải đứng yên sau khi vào.
+
+`prefers-reduced-motion: reduce` rút mọi thời lượng về ~1ms, bỏ trượt, và placeholder hiện thẳng thay vì gõ từng ký tự.
+
+Vòng focus xuất hiện tức thì, không bao giờ transition — người dùng bàn phím không có chỉ báo trong 200ms đầu là lỗi.
+
+---
+
+## 6. Video nền — giờ là tuỳ chọn
+
+Sương đã đủ làm nền hero: **0 KB, không có phần tử LCP nào phải chờ**, chạy giống nhau trên mọi thiết bị và mọi tốc độ mạng. Đây là phương án mặc định.
+
+Nếu vẫn muốn video, đặt nó **dưới** lớp sương. Khi đó sương thay luôn vai trò scrim — không cần thêm lớp phủ đen phẳng nữa, và kết quả đẹp hơn scrim.
+
+- `<video autoplay muted loop playsinline>` — **đủ cả bốn**. Thiếu `muted` là trình duyệt chặn.
+- **Bắt buộc có `poster`.** Ảnh poster là phần tử LCP: `fetchpriority="high"`, tuyệt đối không `loading="lazy"`.
+- Tự host, ≤ 1,5 MB, ≤ 8 giây, có cả `.webm` và `.mp4`. **Không dùng HLS + hls.js** — thư viện đó ~200 KB, một mình nó vượt hạn mức 150 KB gzip của dự án.
+- Khi `prefers-reduced-motion` hoặc `navigator.connection.saveData`: chỉ hiện poster, không tải video.
+- URL Mux trong spec gốc là asset của người khác — sẽ hỏng hoặc bị gỡ. Phải là footage của bạn.
+
+---
+
+## 7. Component và form
+
+**Tám trạng thái bắt buộc** cho mọi phần tử tương tác: default · hover · focus-visible · active · disabled · loading · error · success.
+
+**Icon: chỉ Lucide.** Một bộ cho cả dự án.
+
+**Nút:** `white-space: nowrap`. Nhãn nút xuống hai dòng trên mobile trông như lỗi.
+
+**Form — chỗ hệ thiết kế chạm vào pháp lý.** Mọi form thu thập thông tin phải có checkbox đồng ý **không tick sẵn**, nêu rõ mục đích, lưu bằng chứng đồng ý — Luật 91/2025/QH15.
+
+Vì thế CTA morph trong hero **thu email rồi chuyển tiếp**, không phải là form lead hoàn chỉnh: sau khi nhập email, người dùng được đưa sang `/bao-gia` với form đầy đủ đã điền sẵn email, có checkbox đồng ý. Định nghĩa "lead qualified" của bạn cần tên công ty, mô tả nhu cầu và ngân sách — một ô email không tạo ra lead đó, nhưng nó là bước đầu hợp lý.
+
+---
+
+## 8. Giọng nội dung
+
+Trực tiếp, cụ thể. Nói kết quả, không nói công nghệ.
+
+- Được: *"Giảm 40% thời gian xử lý đơn cho một chuỗi 12 cửa hàng."*
+- Không: *"Giải pháp công nghệ toàn diện, tối ưu hóa quy trình doanh nghiệp."*
+
+**Không bịa số.** Chưa có case study thật thì để ô trống có nhãn, đừng điền "500+ khách hàng tin dùng". Người đọc nhận ra số bịa nhanh như nhận ra testimonial bịa.
+
+Dấu nháy cong (" "), gạch ngang dài (—), dấu ba chấm (…). Số xếp cột thì `font-variant-numeric: tabular-nums`.
+
+---
+
+## 9. Responsive — sàn cứng
+
+Kiểm ở **320 · 375 · 414 · 768 px** trước mỗi lần merge.
+
+- Không cuộn ngang. `overflow-x: clip` trên cả `html` và `body`.
+- Không có chữ bấm được nào xuống hai dòng.
+- Track lưới chứa ảnh dùng `minmax(0, 1fr)`.
+- Heading có `overflow-wrap: anywhere`.
+- `100svh` chứ không `100vh` — iOS Safari tính cả thanh địa chỉ.
+- Nav ẩn ba link dưới 768px, giữ logo + nút chính.
+
+---
+
+## 10. Chuyển sang React / Next.js
+
+Bản xem thử là HTML/CSS thuần để mở nhanh. Ánh xạ sang stack thật:
+
+| Trong preview | Trong dự án |
+|---|---|
+| `@keyframes rise` + `animation-delay` | `motion.div` với `initial`/`animate`/`transition.delay` — hoặc giữ CSS để khỏi tải framer-motion vào first load |
+| `.liquid-glass` | Class trong `globals.css`, không phải utility Tailwind — `mask-composite` không có utility |
+| `openCta` / `ctaForm` toggle | `useState` + `AnimatePresence mode="wait"` |
+| Typewriter `setInterval` | `useEffect` có cleanup, tôn trọng `prefers-reduced-motion` |
+| Chữ tiếng Việt trong HTML | `useTranslations()` hoặc MDX — không hard-code |
+| `<html lang="vi">` | `params.locale` trong `app/[locale]/layout.tsx` |
+
+Cân nhắc trước khi thêm framer-motion: hero chỉ có bốn phần tử vào một lần khi tải. CSS `@keyframes` làm được y hệt với 0 KB JS. Ngân sách first-load là 150 KB gzip.
+
+---
+
+## Phụ lục — nội dung trong bản xem thử là tạm
+
+Chữ trong `design-preview.html` là văn bản mẫu, tồn tại để chứng minh font và hệ màu chạy đúng. Thay bằng nội dung thật sau khi xong bài tập định vị ở mục 2.1 của `KE-HOACH-DU-AN.md`.

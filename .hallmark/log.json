@@ -1,0 +1,18 @@
+[
+  {
+    "date": "2026-07-27",
+    "status": "locked-by-owner",
+    "macrostructure": "Marquee Hero",
+    "genre": "atmospheric",
+    "theme": "studied-DNA",
+    "theme_source": "user-supplied build spec — dark 100svh hero, liquid-glass nav, gradient serif headline, CTA morph",
+    "theme_axes": "dark paper / display-serif / neutral accent",
+    "fidelity": "~90% to source spec — see design.md §1 for the three documented deviations",
+    "nav": "N5 floating pill (liquid-glass)",
+    "footer": "Ft5 statement",
+    "enrichment": "self-hosted MP4 hero video + poster; CSS two-bloom ground until footage exists",
+    "fonts": "Instrument Serif (/en) + Newsreader opsz 72 (/vi) + Inter 300-600",
+    "note": "Owner locked this DNA. Do NOT rotate macrostructure, theme, nav or footer on future runs in this project — diversification is suspended. Match design.md.",
+    "brief": "lptech — bilingual VI/EN software company site"
+  }
+]
