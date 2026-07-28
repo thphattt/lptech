@@ -39,7 +39,9 @@ Dùng `100svh` thay `100vh`: trên iOS Safari, `100vh` tính cả thanh địa c
 
 ---
 
-## 2. Nền "Midnight Mist" và bảng màu đi kèm
+## 2. Bảng màu — nguồn gốc từ nền "Midnight Mist"
+
+> **Cập nhật 28/07/2026:** lớp sương mô tả trong mục này **đã được thay bằng Prism (WebGL) + scrim** — xem §6bis và ADR-15. Mục này giữ lại vì nó là **nguồn gốc của toàn bộ bảng ink và accent**, và các kết luận màu vẫn còn hiệu lực. Chỉ có cơ sở tính đổi: từ composite sương `#474F7A` sang "pixel Prism sáng nhất dưới scrim". Đọc §6bis để biết ngưỡng hiện hành.
 
 Nền hero là ba lớp radial neo ở đáy giữa, chồng lên nền `#000000`:
 
@@ -122,6 +124,79 @@ Vòng focus xuất hiện tức thì, không bao giờ transition — người d
 
 ---
 
+## 6bis. Nền hero là Prism (WebGL) — chốt 28/07/2026
+
+**Lớp sương Midnight Mist ở mục 2 đã bỏ hẳn.** Nền hero giờ là một lớp shader (`ogl`) phủ toàn khung, kèm một màn tối phía trên. Xếp lớp bắt buộc:
+
+```
+z-0   .prism-layer     Prism (WebGL), nạp sau khi trang vẽ xong
+z-1   .hero-scrim      màn tối — KHÔNG được gỡ, xem bên dưới
+z-10  nav + hero       nội dung
+```
+
+### Vì sao scrim là bắt buộc
+
+Sương không chỉ là trang trí, nó đang gánh vai trò scrim — mục 6 đã nói đúng điều này khi bàn về video nền. Bỏ sương mà không thay gì thì chữ nằm thẳng trên Prism, mà Prism là **trường màu động, đổi theo từng pixel và từng frame**. Không còn nền cố định nào để bảo đảm tương phản; chữ sẽ trôi giữa đạt và không đạt AA tùy khoảnh khắc, và không có cách nào kiểm bằng ảnh tĩnh.
+
+### Scrim phải PHẲNG, không được là gradient
+
+Bản đầu dùng radial gradient (đậm ở tâm, nhạt ở rìa) để Prism còn hiện ở mép. **Sai.** Một lớp che có chỗ đậm chỗ nhạt thì mắt đọc ra nó như một vật thể — kết quả là một vệt tối hình elip lơ lửng giữa màn hình, trông như lỗi render. Đổi sang phẳng đều ngày 28/07/2026: che đều thì không còn hình dạng nào để thấy, nó chỉ làm Prism trầm xuống.
+
+```css
+--scrim-hero: rgba(0, 0, 0, 0.58);   /* phẳng, không gradient */
+```
+
+Ngưỡng, tính theo trường hợp xấu nhất — giả định pixel Prism sáng nhất là trắng:
+
+| `--scrim-hero` | Nền tệ nhất | Chữ trắng | `--ink-88` | `--ink-72` |
+|---|---|---|---|---|
+| 0.66 | `#575757` | 6,7:1 | 5,8:1 | 4,5:1 |
+| 0.58 | `#6B6B6B` | 5,3:1 | 4,5:1 | 3,7:1 ✗ |
+| 0.54 | `#757575` | 4,6:1 | 3,9:1 ✗ | 3,2:1 ✗ |
+| **0.45 (đang dùng)** | `#8C8C8C` | **3,4:1** | 2,8:1 | 2,3:1 |
+
+### Bóng đổ ôm chữ — và chỗ nó hụt chuẩn
+
+Ở mức 0.45, scrim một mình **không đủ**. Phần còn lại do bóng đổ gánh: `.text-halo` cho chữ thường, `.title-halo` cho heading.
+
+Heading dùng `background-clip: text` nên `text-shadow` **không ăn** — bóng bị lớp nền đã cắt che mất. Phải dùng `filter: drop-shadow()`, nó lấy theo alpha của kết quả đã render nên ôm đúng hình chữ.
+
+Đối chiếu với WCAG, phải nói thẳng:
+
+| Phần tử | Cỡ | Ngưỡng đòi hỏi | Đạt được | |
+|---|---|---|---|---|
+| Heading | 64px | 3:1 (chữ lớn) | 3,4:1 | ✓ đạt |
+| Tagline, nav, link | 10–14px | 4,5:1 (chữ nhỏ) | 3,4:1 | ✗ **hụt** |
+
+**WCAG không tính bóng đổ** — công thức giả định nền đặc một màu. Nên chữ nhỏ trong hero đang dưới ngưỡng chính thức, và bóng đổ là thứ bù lại trên thực tế chứ không phải trên giấy tờ. Đây là đánh đổi có chủ ý để Prism hiện rõ, không phải sơ suất.
+
+Muốn không còn khoảng hụt nào: đưa `--scrim-hero` về **0.54** và giữ mọi chữ nhỏ ở trắng đặc. Prism sẽ trầm hơn.
+
+Mọi chữ nhỏ trong hero đã nâng lên `--ink-88` hoặc trắng đặc; `--ink-72` không còn dùng trong vùng hero.
+
+### Chỉnh độ sáng Prism: dùng `glow`, đừng đụng scrim
+
+Shader kết thúc bằng `tanh4()` — hàm **bão hòa**, nên pixel sáng nhất đã chạm trần `1.0` và tăng `glow`/`bloom` **không đẩy đỉnh cao hơn**, nó chỉ kéo thêm nhiều vùng lên gần đỉnh. Bảng ngưỡng ở trên vốn đã tính theo trường hợp xấu nhất là pixel trắng đặc, nên:
+
+- **`glow` và `bloom` chỉnh tự do**, không ảnh hưởng ngưỡng AA. Đang dùng `glow 1` / `bloom 1`.
+- **`--scrim-hero` mới là thứ quyết định.** Hạ nó là làm sáng toàn bộ nền kể cả vùng có chữ — cách chắc chắn nhất để mất AA.
+
+Hệ quả thực tế của `glow` cao: nhiều diện tích chạm đỉnh hơn, tức là chữ nằm trên nền xấu nhất thường xuyên hơn thay vì may mắn rơi vào chỗ tối. Con số bảo đảm không đổi, nhưng đừng đọc "không ảnh hưởng AA" thành "bật hết cỡ cũng vô hại".
+
+Hệ quả lên bảng màu mục 2: cơ sở tính đổi từ composite sương `#474F7A` sang "pixel Prism sáng nhất dưới scrim". Periwinkle `#C3C5FF` vẫn là accent, hairline hero vẫn 18%.
+
+### Khi nào không tải WebGL
+
+Ba điều kiện, giống hệt luật của video ở mục 6: `prefers-reduced-motion: reduce` · `navigator.connection.saveData` · thiết bị không có WebGL. Cả ba rơi về **nền đen phẳng** — scrim nằm trên nền đen chỉ là đen trên đen, vô hại.
+
+### Núm chỉnh
+
+`src/components/sections/hero-backdrop.tsx`: `timeScale` (tốc độ quay), `glow`, `hueShift` (xoay tông màu), `colorFrequency` (số dải màu), `noise`. Độ đậm scrim ở token `--scrim-core` / `--scrim-mid` / `--scrim-edge` trong `globals.css`.
+
+**Luật một vệt sáng vẫn giữ nguyên.** Prism chỉ nằm trong hero, không được xuất hiện ở section nào khác. Dưới fold là đen phẳng.
+
+---
+
 ## 6. Video nền — giờ là tuỳ chọn
 
 Sương đã đủ làm nền hero: **0 KB, không có phần tử LCP nào phải chờ**, chạy giống nhau trên mọi thiết bị và mọi tốc độ mạng. Đây là phương án mặc định.
@@ -143,6 +218,10 @@ Nếu vẫn muốn video, đặt nó **dưới** lớp sương. Khi đó sương
 **Icon: chỉ Lucide.** Một bộ cho cả dự án.
 
 **Nút:** `white-space: nowrap`. Nhãn nút xuống hai dòng trên mobile trông như lỗi.
+
+**CTA chính trong hero dùng `.liquid-glass`** — chốt 28/07/2026, thay cho `border: 1px solid var(--line-hero)` phẳng trong bản xem thử. Lý do: nó và nút "Nhận tư vấn" trên nav là cùng một hành động, để hai kiểu viền khác nhau thì trông như hai hệ thiết kế.
+
+Khi dùng `.liquid-glass`, **không được thêm** utility `border` hay `backdrop-blur-*` lên cùng phần tử: class này đã tự đặt `border: none` và `backdrop-filter: blur(4px)`. Thêm nữa thì viền phẳng chồng lên viền gradient `::before`, ra một đường dày không đều.
 
 **Form — chỗ hệ thiết kế chạm vào pháp lý.** Mọi form thu thập thông tin phải có checkbox đồng ý **không tick sẵn**, nêu rõ mục đích, lưu bằng chứng đồng ý — Luật 91/2025/QH15.
 

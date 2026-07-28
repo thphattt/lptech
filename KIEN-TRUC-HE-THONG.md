@@ -185,11 +185,13 @@ draft: false
 
 ## 4. Routing & i18n
 
+> **Next.js 16 đổi tên `middleware.ts` thành `proxy.ts`.** Nội dung vẫn là middleware của next-intl. File nằm ở `src/proxy.ts` (cùng cấp với `src/app`). Sơ đồ dưới đây giữ tên cũ để dễ đối chiếu với tài liệu next-intl.
+
 ```mermaid
 flowchart TB
     REQ["Request tới<br/>/vi/dich-vu/phan-mem-quan-ly-kho"]
 
-    subgraph MW["middleware.ts — next-intl"]
+    subgraph MW["proxy.ts — next-intl middleware"]
         D1{"URL có prefix locale?"}
         D2["Đọc cookie NEXT_LOCALE<br/>mặc định vi"]
         D3["Rewrite về route nội bộ<br/>services/slug"]
@@ -242,7 +244,20 @@ flowchart TB
 | `/api/contact` (nếu cần) | **Dynamic, Node runtime** | Cần DB driver + SDK email |
 | Nút gọi + link Zalo | Server component, chỉ là thẻ `<a>` | 0 KB JS. Cal.com embed để dành Phase 2 |
 
-**Ngân sách hiệu năng gắn vào CI** (chặn merge nếu vượt): first-load JS < 150 KB gzip · LCP < 2,0s · CLS < 0,1 · Lighthouse ≥ 90 cả 4 mục.
+**Ngân sách hiệu năng gắn vào CI** (chặn merge nếu vượt) — **hai con số, không phải một**:
+
+| Hạng mục | Hạn mức | Vì sao tách ra |
+|---|---|---|
+| JS **chặn hydrate** (script trong HTML đầu) | **< 175 KB gzip** | Đây mới là thứ làm chậm LCP và trì hoãn tương tác. Con số này **không được nới thêm**. |
+| JS **tổng** trang chủ, kể cả chunk nạp động | **< 240 KB gzip** | Hiệu ứng nạp sau lượt vẽ đầu không hại LCP, nhưng vẫn tốn băng thông và pin — phải có trần. |
+
+Hiện tại: **158,7 KB chặn hydrate · 15,2 KB nạp sau · 173,9 KB tổng.**
+
+> Lịch sử: 150 KB → 175 KB ngày 28/07/2026 (ADR-12, sàn framework là 142,7 KB) → tách hai con số cùng ngày (ADR-16, để có chỗ cho hiệu ứng motion).
+>
+> **Cách đo đúng:** chỉ tính script KHÔNG có thuộc tính `noModule`. Next phát một chunk polyfill ~38,7 KB gzip gắn `noModule` — trình duyệt hiện đại bỏ qua hoàn toàn. Cộng nhầm nó vào là tự báo động giả 39 KB.
+>
+> **Hệ quả cho mọi hiệu ứng thêm sau này:** mặc định phải nạp động (`ssr: false` + chờ qua lượt vẽ đầu) để rơi vào cột 240 KB. Đưa thẳng vào first-load chỉ được phép khi hiệu ứng đó là phần tử LCP.
 
 ---
 
@@ -473,4 +488,10 @@ flowchart LR
 | Một bảng `leads` duy nhất | Schema CRM đầy đủ | Chưa biết cần field gì; thêm sau rẻ hơn xoá đi |
 | Preview deploy `noindex` | Để mặc định | Tránh Google index bản nháp gây trùng lặp nội dung |
 | **ADR-09** · Phase 1 chỉ tiếng Việt, giữ nguyên hạ tầng i18n | (a) song ngữ đầy đủ như kế hoạch ban đầu; (b) rút gọn EN còn 3–4 trang; (c) bỏ luôn cả hạ tầng i18n | Định vị chốt ngày 27/07/2026 là DN vừa và nhỏ **trong nước**; nội dung EN không phục vụ ai ở Phase 1 và tốn ~40% công viết cho một người làm part-time. Loại (c) vì bỏ prefix `/vi` rồi thêm lại sau là đổi cấu trúc URL sau khi đã có thứ hạng — mất hết. Giữ prefix và `translationKey` nên thêm `/en` ở Phase 2 chỉ là thêm file nội dung. **Hệ quả:** cổng chất lượng CI đổi từ "đủ cặp bản dịch" sang "có `translationKey`"; hai kiểm tra hreflang skip cho tới khi có `/en`. |
+| **ADR-11** · CSP không dùng nonce, chấp nhận `'unsafe-inline'` cho script | CSP có nonce sinh trong proxy | Nonce **bắt buộc dynamic rendering** (tài liệu Next.js nói thẳng điều này), mà "tĩnh mặc định" là ràng buộc cứng số 4 và là thứ giữ Lighthouse ≥ 90 với chi phí ≈ 0. Đánh đổi: script-src yếu đi. Bù lại bằng các directive còn lại vẫn siết chặt (`object-src 'none'`, `frame-ancestors 'none'`, `base-uri 'self'`, `form-action 'self'`) và bằng việc site gần như không có input động. Xem lại quyết định này nếu sau có khu vực đăng nhập. |
+| **ADR-12** · Ngân sách first-load nâng từ 150 KB lên **175 KB gzip** | (a) giữ 150 KB; (b) bỏ ngân sách | Đo thực tế ngày 28/07/2026 trên Next 16.2.6 + React 19.2: một trang **rỗng** đã tốn 142,7 KB gzip. 150 KB nằm dưới sàn framework nên là cổng không thể qua — cổng như vậy sẽ bị tắt đi sau vài lần đỏ, tức là mất luôn tác dụng. 175 KB để lại ~32 KB cho code của mình, đủ chật để vẫn chặn được thứ đáng chặn (framer-motion, hls.js, thư viện chart). Trang chủ Sprint 0 đang ở 157,6 KB. Loại (b) vì bỏ ngân sách là cách chắc chắn nhất để trang chủ phình dần mà không ai nhận ra. |
+| **ADR-15** · Bỏ hẳn lớp sương Midnight Mist, Prism là nền hero, scrim thay chỗ sương | (a) giữ sương chồng lên Prism; (b) bỏ sương và không thay gì cả | Chủ dự án chọn ngày 28/07/2026. Loại (b) là lựa chọn nguy hiểm thật sự chứ không phải chuyện thẩm mỹ: Prism là trường màu **động, đổi theo pixel và theo frame**, không còn nền cố định nào để bảo đảm tương phản — chữ sẽ trôi nổi giữa AA và fail tùy khoảnh khắc. `design.md` §6 vốn đã nói sương đang gánh vai trò scrim, nên bỏ sương thì phải trả scrim về. Scrim dùng gradient: đậm 72% ở tâm nơi có chữ, nhạt 40% ở rìa để Prism còn nhìn thấy được. **Hệ quả:** cơ sở tính tương phản đổi từ composite sương `#474F7A` sang "pixel sáng nhất Prism dưới scrim"; periwinkle `#C3C5FF` vẫn giữ (5,7:1 ở vùng tâm), `--ink-72` vẫn là sàn chữ phụ trong hero. |
+| **ADR-16** · Ngân sách tách làm hai: 175 KB chặn hydrate + 240 KB tổng | (a) một con số duy nhất nâng lên 240 KB; (b) giữ 175 KB một con số | Chủ dự án muốn thêm hiệu ứng motion ngày 28/07/2026. Loại (a) vì nó cho phép nhét 240 KB thẳng vào first-load — đúng thứ giết LCP mà ngân sách sinh ra để ngăn. Tách hai con số giữ được cả hai mục tiêu: trang vẫn vẽ nhanh, mà vẫn có ~66 KB chỗ cho hiệu ứng miễn là chúng nạp sau lượt vẽ đầu. Prism đã chứng minh mô hình này chạy được: 15,2 KB nằm hoàn toàn ngoài đường LCP. |
+| **ADR-14** · Thêm Prism (WebGL/ogl) làm lớp nền hero, đặt DƯỚI sương, nạp động sau khi vẽ xong | (a) giữ nguyên chỉ có sương CSS; (b) đặt Prism THAY sương; (c) nạp Prism đồng bộ cùng trang | Chủ dự án chọn ngày 28/07/2026 sau khi đã được nêu chi phí. Đặt dưới sương chứ không thay sương vì đó đúng là chỗ `design.md` §6 dành cho video nền: sương ở trên làm scrim, kéo màu Prism về phía `#474F7A`, nên **toàn bộ thang ink và accent đã kiểm tương phản vẫn còn đúng** và cả trang vẫn chỉ có một vệt sáng. Loại (c) vì WebGL sẽ chen vào đường LCP; nạp động `ssr: false` sau `requestIdleCallback` giữ first-load ở 158,7 KB. Đo thực tế: ogl tree-shake xuống **15,2 KB gzip** (Prism chỉ dùng Renderer/Triangle/Program/Mesh), không phải ~50 KB như ước lượng ban đầu — tổng tải về khi bật WebGL là 173,9 KB, vẫn dưới hạn mức 175 KB. Không tải WebGL khi `prefers-reduced-motion: reduce`, khi `saveData`, hoặc khi thiết bị không có WebGL. |
+| **ADR-13** · Ứng dụng nằm trong thư mục con `next-app/`, tài liệu ở gốc repo | Đưa app ra thẳng gốc như §5.3 kế hoạch vẽ | Thư mục đã được tạo sẵn theo cách này. Tách tài liệu (gốc) khỏi mã nguồn (`next-app/`) không gây hại: Vercel chỉ cần đặt Root Directory = `next-app`. Bên trong `next-app/` vẫn giữ đúng `src/` như kiến trúc quy định, nên mọi zone ESLint và mọi đường dẫn trong tài liệu này vẫn đúng nguyên văn. |
 | **ADR-10** · Dịch vụ Phase 1 chỉ mảng web, mobile app chờ dự án thật | Liệt kê mobile ngay để trông đầy đủ hơn | Việc đầu tiên khách nghiêm túc làm trên trang dịch vụ là bấm xem case study. Một dịch vụ không có gì đứng sau làm họ nghi ngờ luôn những dịch vụ có. Mobile lên site đúng tuần bàn giao dự án mobile đầu tiên. Thêm sau chỉ là thêm file MDX với cặp slug/`translationKey` mới — không đụng cấu trúc URL. |

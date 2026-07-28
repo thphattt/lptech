@@ -225,48 +225,55 @@ Payload chạy **bên trong** ứng dụng Next.js như một package, không ph
 
 ### 5.3 Cấu trúc thư mục
 
+Tài liệu nằm ở gốc repo, ứng dụng nằm trong `next-app/` (ADR-13). Vercel đặt Root Directory = `next-app`.
+
 ```
 lptech/
-├─ src/
-│  ├─ app/
-│  │  ├─ [locale]/
-│  │  │  ├─ layout.tsx
-│  │  │  ├─ page.tsx                    # trang chủ
-│  │  │  ├─ (marketing)/
-│  │  │  │  ├─ services/[slug]/page.tsx
-│  │  │  │  ├─ case-studies/[slug]/page.tsx
-│  │  │  │  ├─ blog/[slug]/page.tsx
-│  │  │  │  └─ contact/page.tsx
-│  │  ├─ api/
-│  │  │  └─ contact/route.ts
-│  │  ├─ sitemap.ts                     # sinh sitemap có hreflang
-│  │  └─ robots.ts
-│  ├─ components/
-│  │  ├─ ui/                            # shadcn primitives
-│  │  ├─ sections/                      # Hero, ServiceGrid, CaseStudyCard...
-│  │  └─ forms/
-│  ├─ lib/
-│  │  ├─ seo.ts                         # generateMetadata + hreflang helper
-│  │  ├─ content.ts                     # đọc MDX
-│  │  └─ analytics.ts
-│  ├─ i18n/
-│  │  ├─ routing.ts
-│  │  └─ messages/{vi,en}.json
-│  └─ styles/
-├─ content/
-│  ├─ services/{vi,en}/*.mdx
-│  ├─ case-studies/{vi,en}/*.mdx
-│  └─ blog/{vi,en}/*.mdx
-├─ public/
+├─ KE-HOACH-DU-AN.md · KIEN-TRUC-HE-THONG.md · design.md · tokens.css
 ├─ .github/workflows/ci.yml
-└─ next.config.ts
+└─ next-app/                              # Vercel Root Directory
+   ├─ src/
+   │  ├─ proxy.ts                         # middleware next-intl (Next 16 đổi tên)
+   │  ├─ app/
+   │  │  ├─ [locale]/
+   │  │  │  ├─ layout.tsx                 # root layout, gán font theo locale
+   │  │  │  ├─ page.tsx                   # trang chủ
+   │  │  │  ├─ services/[slug]/page.tsx
+   │  │  │  ├─ case-studies/[slug]/page.tsx
+   │  │  │  ├─ blog/[slug]/page.tsx
+   │  │  │  └─ contact/page.tsx
+   │  │  ├─ globals.css                   # token — cổng duy nhất vào phần nhìn
+   │  │  ├─ sitemap.ts
+   │  │  └─ robots.ts
+   │  ├─ components/
+   │  │  ├─ ui/                           # primitive, không biết gì về domain
+   │  │  ├─ sections/                     # Hero, SiteNav, ServiceGrid...
+   │  │  └─ forms/
+   │  ├─ lib/
+   │  │  ├─ seo.ts                        # metadata + canonical + JSON-LD
+   │  │  ├─ validation.ts                 # Zod schema lead
+   │  │  ├─ content/
+   │  │  │  ├─ types.ts                   # interface ContentSource
+   │  │  │  └─ index.ts                   # điểm đổi khi lên Payload
+   │  │  ├─ db.ts · mail.ts · analytics.ts
+   │  ├─ i18n/
+   │  │  ├─ routing.ts                    # bảng slug — nguồn sự thật URL
+   │  │  ├─ navigation.ts                 # bản bọc Link/redirect
+   │  │  ├─ request.ts
+   │  │  └─ messages/{vi,en}.json
+   ├─ content/
+   │  ├─ services/{vi,en}/*.mdx
+   │  ├─ case-studies/{vi,en}/*.mdx
+   │  └─ blog/{vi,en}/*.mdx
+   ├─ public/
+   └─ next.config.ts                      # security headers + plugin next-intl
 ```
 
 ### 5.4 Hiệu năng — ràng buộc cứng
 
 Đặt ngân sách hiệu năng ngay từ đầu, kiểm bằng CI:
 
-- JS bundle trang chủ (first load) **< 150 KB gzip**
+- JS trang chủ, hai hạn mức tách riêng (ADR-16): **chặn hydrate < 175 KB gzip** · **tổng kể cả chunk nạp động < 240 KB gzip**. Sàn của Next 16 + React 19 cho trang rỗng là 142,7 KB (ADR-12). Bỏ qua script `noModule` khi đo.
 - LCP **< 2,0s** trên 4G mô phỏng
 - Không dùng font tự host quá 2 family, 3 weight; dùng `next/font` với `display: swap`
 - Mọi ảnh qua `next/image`, có `width`/`height` để tránh CLS

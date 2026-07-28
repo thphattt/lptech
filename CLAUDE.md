@@ -37,13 +37,31 @@ Hệ quả lên mọi nội dung: **nói kết quả vận hành, không nói c�
 
 **`design.md` là ràng buộc ngang với `KIEN-TRUC-HE-THONG.md`.** Token trong `tokens.css`, bản dựng mẫu ở `design-preview.html`. Đây là DNA do chủ dự án chọn, không phải mặc định của công cụ — **không thay bằng "phương án tốt hơn"**. Nếu thấy vấn đề thật, nêu ra và chờ quyết định, đừng tự sửa.
 
-Bất biến: nền `#000000` · hero `100svh` phủ **Midnight Mist** — ba lớp radial neo ở `50% 100%` (slate 0.5 / indigo 0.4 / haze 0.3), **thứ tự không được đảo** · nav pill `.liquid-glass` với viền gradient dùng `mask-composite` · heading serif đổ gradient `background-clip: text` · tagline viết hoa `letter-spacing: 0.2em` · body Inter 300–600 · motion trượt lên kèm mờ dần, easing `cubic-bezier(0.16, 1, 0.3, 1)`, trễ 100/400/800ms, chỉ chạy một lần khi tải · CTA biến hình nút → ô email, placeholder gõ 60ms/ký tự, icon check, tự về sau 4 giây · `::selection` nền trắng chữ đen.
+Bất biến: nền `#000000` · hero `100svh` · nav pill `.liquid-glass` với viền gradient dùng `mask-composite` · heading serif đổ gradient `background-clip: text` · tagline viết hoa `letter-spacing: 0.2em` · body Inter 300–600 · motion trượt lên kèm mờ dần, easing `cubic-bezier(0.16, 1, 0.3, 1)`, trễ 100/400/800ms, chỉ chạy một lần khi tải · CTA biến hình nút → ô email, placeholder gõ 60ms/ký tự, icon check, tự về sau 4 giây · `::selection` nền trắng chữ đen.
 
-**Sương chỉ nằm trong hero, dưới fold là đen phẳng.** Cả trang đúng một vệt sáng ở đúng một chỗ — thêm gradient thứ hai là rơi sang thẩm mỹ "AI tạo ra".
+**Nền động chỉ nằm trong hero, dưới fold là đen phẳng.** Cả trang đúng một vệt sáng ở đúng một chỗ — thêm nền động thứ hai là rơi sang thẩm mỹ "AI tạo ra".
 
-Composite ở tâm đáy là `#474F7A`. Hai hệ quả bắt buộc: accent là periwinkle `#C3C5FF` chứ **không phải** indigo gốc `#6366F1` (chỉ 1,75:1 trong vùng sáng, không đọc được); hairline trong hero là 18% chứ không phải 10% như spec gốc (10% tụt còn 1,30:1). `--ink-38` tuyệt đối không đặt lên sương.
+**Nền hero là Prism (WebGL/ogl), chốt 28/07/2026** — lớp sương Midnight Mist **đã bỏ hẳn**, xem `design.md` §6bis và ADR-15. Xếp lớp bắt buộc:
 
-Video nền là **tuỳ chọn** — sương đã đủ và tốn 0 KB. Nếu dùng video thì đặt dưới lớp sương; sương thay luôn vai trò scrim.
+```
+z-0   .prism-layer   Prism — nạp động sau lượt vẽ đầu
+z-1   .hero-scrim    màn tối — KHÔNG được gỡ
+z-10  nội dung
+```
+
+`.hero-scrim` không phải trang trí. Prism là trường màu **động, đổi theo pixel và theo frame** — scrim là thứ duy nhất giữ chữ đọc được.
+
+**Scrim phải phẳng đều**, tuyệt đối không dùng gradient: lớp che có chỗ đậm chỗ nhạt bị mắt đọc ra như một vệt tối lơ lửng giữa màn hình.
+
+Đang dùng `--scrim-hero: rgba(0,0,0,0.45)` **kèm bóng đổ ôm chữ** (`.text-halo`, `.title-halo`). Ở mức này heading 64px đạt AA (chữ lớn cần 3:1, được 3,4:1) nhưng **chữ nhỏ hụt chuẩn chính thức** (3,4:1 so với 4,5:1) — bóng đổ bù trên thực tế, còn WCAG thì không tính bóng đổ. Đây là đánh đổi có chủ ý, ghi ở `design.md` §6bis. Muốn không còn khoảng hụt: đưa scrim về 0.54. `--ink-72` không còn dùng trong hero.
+
+Heading dùng `background-clip: text` nên `text-shadow` không ăn — phải là `filter: drop-shadow()`.
+
+**Chỉnh độ sáng Prism bằng `glow`/`bloom`, không đụng scrim.** Shader kết thúc bằng `tanh4()` nên đỉnh sáng đã bão hòa ở 1.0 — tăng `glow` không đẩy đỉnh cao hơn, và bảng ngưỡng vốn đã tính theo pixel trắng đặc. Ngược lại hạ scrim là làm sáng cả vùng có chữ, mất AA ngay. Xem `design.md` §6bis cho bảng ngưỡng đầy đủ.
+
+Accent vẫn là periwinkle `#C3C5FF` chứ **không phải** indigo gốc `#6366F1`; hairline trong hero vẫn 18% chứ không phải 10%. `--ink-38` không bao giờ đặt lên vùng hero.
+
+Prism **nạp động** (`ssr: false` + `requestIdleCallback`), không được đưa vào first-load. Không tải WebGL khi `prefers-reduced-motion`, khi `saveData`, hoặc khi thiết bị không hỗ trợ — cả ba rơi về nền đen phẳng.
 
 Ba giá trị lệch spec gốc, **có lý do, không được hoàn tác**:
 
@@ -63,7 +81,14 @@ Cân nhắc trước khi thêm framer-motion: hero chỉ có bốn phần tử v
 
 ## Cổng chất lượng
 
-Không merge nếu: TypeScript lỗi · ESLint warning · route marketing bị đánh dấu dynamic · Lighthouse < 90 · first-load JS trang chủ > 150 KB gzip · **file MDX thiếu `translationKey`**.
+Không merge nếu: TypeScript lỗi · ESLint warning · route marketing bị đánh dấu dynamic · Lighthouse < 90 · **file MDX thiếu `translationKey`** · vượt một trong hai hạn mức JS dưới đây.
+
+| Hạng mục | Hạn mức | Hiện tại |
+|---|---|---|
+| JS **chặn hydrate** (script trong HTML đầu) | < **175 KB** gzip — không nới thêm | 158,7 KB |
+| JS **tổng** trang chủ, kể cả chunk nạp động | < **240 KB** gzip | 173,9 KB |
+
+> Hai con số chứ không phải một (ADR-16): thứ làm chậm LCP là JS chặn hydrate, không phải tổng byte. **Hiệu ứng motion thêm sau này mặc định phải nạp động** để rơi vào cột 240 KB. Khi đo, **bỏ qua script có thuộc tính `noModule`** (chunk polyfill ~39 KB của Next, trình duyệt hiện đại không tải).
 
 > Luật cũ là "file MDX thiếu bản dịch tương ứng". Đã đổi ngày 27/07/2026 khi thu phạm vi Phase 1 về một ngôn ngữ — xem ADR-09. `translationKey` vẫn bắt buộc vì thiếu nó thì lúc thêm `/en` phải sửa lại toàn bộ frontmatter.
 
