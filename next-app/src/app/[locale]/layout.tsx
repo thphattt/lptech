@@ -1,3 +1,4 @@
+// app/[locale]/layout.tsx
 import { Inter, Newsreader } from "next/font/google"
 import { notFound } from "next/navigation"
 import { hasLocale, NextIntlClientProvider } from "next-intl"
@@ -6,22 +7,19 @@ import type { ReactNode } from "react"
 
 import { routing } from "@/i18n/routing"
 
+// 1. CSS Global (đường dẫn relative từ app/[locale]/ lên app/)
 import "../globals.css"
 
-/**
- * Body. Inter là font variable nên một file phủ hết dải 300–600.
- */
+// 2. Provider & Components
+import GSAPProvider from "@/components/providers/GSAPProvider"
+import Navbar from "@/components/NavBar" // <-- Import Navbar (chứa SiteNav)
+
 const inter = Inter({
   subsets: ["latin", "vietnamese"],
   display: "swap",
   variable: "--font-inter",
 })
 
-/**
- * Display cho /vi. Newsreader có subset vietnamese đầy đủ và có trục
- * optical-size — heading đẩy lên `opsz 72` qua .title-gradient.
- * Phase 2 thêm Instrument Serif cho /en; token --font-display đã sẵn sàng.
- */
 const newsreader = Newsreader({
   subsets: ["latin", "vietnamese"],
   axes: ["opsz"],
@@ -46,15 +44,28 @@ export default async function LocaleLayout({
     notFound()
   }
 
-  // Bắt buộc để trang render tĩnh — thiếu dòng này next-intl chuyển sang dynamic.
+  // Bắt buộc cho prerender static
   setRequestLocale(locale)
 
   return (
     <html lang={locale} className={`${inter.variable} ${newsreader.variable}`}>
-      {/* Provider là bắt buộc: <Link> của next-intl là client component và đọc
-          locale từ context này. Bỏ đi thì prerender /vi lỗi ngay lúc build. */}
-      <body>
-        <NextIntlClientProvider>{children}</NextIntlClientProvider>
+      <body className="bg-background text-foreground font-sans antialiased overflow-x-clip">
+        {/*
+          === THỨ TỰ WRAPPER QUAN TRỌNG ===
+          1. GSAPProvider (Lenis) ngoài cùng — quản lý scroll toàn body
+          2. NextIntlClientProvider — cung cấp locale context cho Link/useTranslations
+          3. Navbar + Main — nằm TRONG Provider
+        */}
+        <GSAPProvider>
+          <NextIntlClientProvider>
+            {/* Navbar fixed hiển thị trên cùng nhờ CSS z-index, nhưng DOM phải nằm đây */}
+            <Navbar />
+
+            <main id="main-content" className="relative z-10">
+              {children}
+            </main>
+          </NextIntlClientProvider>
+        </GSAPProvider>
       </body>
     </html>
   )

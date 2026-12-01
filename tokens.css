@@ -52,6 +52,15 @@
   --line-hero-strong: rgba(255, 255, 255, 0.30);
   --line-flat: rgba(255, 255, 255, 0.09); /* trên nền đen phẳng, dưới fold */
 
+  /* ---- Tầng dưới fold ----
+     Viền gradient mask của nav pill được mượn xuống đây (.edge-glow) nhưng
+     KHÔNG kèm backdrop-filter. Đó là ngôn ngữ viền đi xuống, không phải kính
+     lan ra — design.md khoá kính mờ chỉ ở nav. */
+  --tile-fill: rgba(255, 255, 255, 0.025);
+  --tile-fill-hover: rgba(255, 255, 255, 0.05);
+  --edge-top: rgba(255, 255, 255, 0.42);
+  --edge-mid: rgba(255, 255, 255, 0.13);
+
   /* ---- Headline gradient: đáy ám lạnh để bắt hue của sương ---- */
   --title-fill: linear-gradient(180deg, #ffffff 0%, rgba(240,242,252,0.95) 50%, rgba(216,220,242,0.72) 100%);
 
@@ -61,8 +70,12 @@
   /* ---- Type ---- */
   --text-hero: 2.25rem;
   --text-hero-lg: 64px;
+  --text-h1: clamp(1.5rem, 2.5vw + 0.5rem, 2rem);
   --text-h2: clamp(1.75rem, 3vw + 0.5rem, 2.5rem);
   --text-h3: 1.25rem;
+
+  /* Alpha của mask, không phải màu hiển thị — mask-composite cần một giá trị đặc */
+  --mask-fill: #ffffff;
   --text-base: 1rem;
   --text-sm: 0.9375rem;
   --text-xs: 0.8125rem;
@@ -98,6 +111,7 @@
   --space-xl: 2.5rem;
   --space-2xl: 4rem;
   --space-3xl: 6rem;
+  --space-4xl: 8rem;
 
   --z-nav: 20;
   --measure: 62ch;

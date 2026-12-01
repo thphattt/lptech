@@ -1,7 +1,7 @@
 {
   "site": {
     "name": "lptech",
-    "tagline": "Công ty phát triển phần mềm · Việt Nam"
+    "tagline": "Website là tài sản, không phải khoản chi một lần"
   },
   "nav": {
     "services": "Dịch vụ",
@@ -12,20 +12,245 @@
     "skipToContent": "Bỏ qua, tới nội dung chính"
   },
   "hero": {
-    "title": "Phần mềm dựng riêng cho cách bạn vận hành",
-    "titleLineBreakAfter": "Phần mềm dựng riêng cho",
+    "title": "Xây dựng website và phần mềm<br />theo đúng cách bạn vận hành",
     "cta": "Nhận tư vấn miễn phí",
     "emailLabel": "Địa chỉ email",
     "emailPlaceholder": "Nhập email để nhận tư vấn",
     "emailSubmitted": "Chúng tôi sẽ liên hệ qua email",
     "submit": "Gửi",
-    "secondary": "Xem cách chúng tôi làm việc"
+    "secondary": "Xem dự án đã thực hiện"
+  },
+  "assetBlock": {
+    "heading": "Hai khối tài sản số, một cửa duy nhất",
+    "intro": "Không phải tách ra làm nhiều bên. Chúng tôi xây cả hai: mặt tiền hút khách, và phần mềm chạy vận hành. Bạn chỉ nói một lần, và một đội ngũ chịu trách nhiệm từ đầu đến cuối.",
+    "setup": {
+      "heading": "Xây",
+      "items": [
+        "Landing page: hút khách từ quảng cáo, đo được từng đồng",
+        "Website doanh nghiệp: hiện diện chuyên nghiệp, SEO được Google tin",
+        "Website bán hàng: giỏ hàng, thanh toán, kho, công nợ — liền mạch",
+        "Web app theo yêu cầu: phần mềm quản lý kho, công nợ, bán hàng... đúng quy trình bạn"
+      ]
+    },
+    "operate": {
+      "heading": "Giữ và phát triển",
+      "items": [
+        "Bảo trì, giám sát, sửa lỗi — bạn không lo kỹ thuật",
+        "Mở rộng tính năng khi quy trình thay đổi",
+        "Huấn luyện nhân viên mới, tài liệu luôn cập nhật",
+        "Dữ liệu thuộc về bạn, hạ tầng đứng tên bạn"
+      ]
+    }
+  },
+  "whyUs": {
+    "heading": "Vì sao chọn lptech",
+    "intro": "Người thuê làm phần mềm thường lo bốn chuyện giống nhau. Dưới đây là cách chúng tôi xử lý từng cái — cách làm việc, không phải khẩu hiệu.",
+    "items": [
+      {
+        "title": "Dừng lúc nào cũng cầm được thứ đã trả tiền",
+        "body": "Mỗi mốc bàn giao là một sản phẩm dùng được, không phải một phần dở dang. Cuối mỗi tuần bạn nhận đường dẫn xem bản đang chạy thật — bấm thử được, không phải ảnh chụp hay bản vẽ. Thấy sai hướng thì chỉnh ở tuần thứ hai, không phải tháng thứ ba."
+      },
+      {
+        "title": "Giá cố định, chốt trước khi bắt đầu",
+        "body": "Không có khoản phát sinh nào không được bàn trước. Chúng tôi công khai khoảng giá theo từng loại dự án để bạn đối chiếu trước cả khi gặp mặt."
+      },
+      {
+        "title": "Bàn giao mã nguồn, tài khoản đứng tên bạn",
+        "body": "Kèm tài liệu kỹ thuật. Tên miền và hạ tầng thuộc về bạn. Đội khác tiếp quản được nếu sau này bạn muốn đổi."
+      },
+      {
+        "title": "Bám quy trình bạn đang có",
+        "body": "Không bắt công ty đổi cách làm cho vừa phần mềm. Đó là chỗ hầu hết dự án chết — làm xong nhân viên không chịu dùng, ba tháng sau mọi người quay về Excel."
+      },
+      {
+        "title": "Nói thẳng cả khi bất lợi cho chúng tôi",
+        "body": "Nếu việc của bạn chưa cần tới phần mềm, chúng tôi nói vậy. Bán cho bạn thứ chưa cần là cách nhanh nhất để mất một khách hàng dài hạn."
+      },
+      {
+        "title": "Sở hữu và bàn giao trọn vẹn",
+        "body": "Mã nguồn, tài khoản, tên miền, dữ liệu — tất cả đứng tên bạn từ ngày đầu. Chúng tôi chuyển giao hoàn toàn, không giữ lại gì, không khoá bạn vào hợp đồng dài hạn."
+      }
+    ]
+  },
+  "services": {
+    "page": {
+      "title": "Dịch vụ",
+      "heading": "Bốn dịch vụ, một thang bậc",
+      "intro": "Phần lớn khách bắt đầu ở bậc thấp để thử cách chúng tôi làm việc, rồi quay lại với bài toán lớn hơn. Bạn không cần đi từ đầu — chọn đúng chỗ mình đang đứng.",
+      "ladderHeading": "Chọn thế nào cho đúng",
+      "ladderIntro": "Ba câu hỏi này thường đủ để biết bạn cần gì.",
+      "questions": [
+        {
+          "q": "Bạn đang tiêu tiền quảng cáo mà không biết ra bao nhiêu khách?",
+          "a": "Bắt đầu ở landing page. Rẻ, nhanh, và cho bạn con số thật để quyết định bước sau."
+        },
+        {
+          "q": "Khách tra Google thấy công ty bạn hiện ra sơ sài, hoặc không hiện ra?",
+          "a": "Website doanh nghiệp. Nó không tự tạo ra khách, nhưng nó quyết định khách đã biết bạn có tin bạn hay không."
+        },
+        {
+          "q": "Nhân viên đang nhập cùng một số liệu vào hai ba chỗ?",
+          "a": "Web app theo yêu cầu. Đây là chỗ tiết kiệm được nhiều giờ công nhất, và cũng là dự án đổi nhiều nhất cách công ty vận hành."
+        }
+      ],
+      "honestNote": "Nếu sau khi trao đổi chúng tôi thấy bạn chưa cần phần mềm, chúng tôi sẽ nói vậy. Bán cho bạn thứ bạn chưa cần là cách nhanh nhất để mất một khách hàng dài hạn."
+    },
+    "heading": {
+      "prefix": "Bốn dịch vụ, một",
+      "highlight": "thang bậc"
+    },
+    "intro": "Phần lớn khách bắt đầu ở bậc thấp để thử cách chúng tôi làm việc, rồi quay lại với bài toán lớn hơn. Bạn không cần đi từ đầu — chọn đúng chỗ mình đang đứng.",
+    "duration": "Thường mất {duration}",
+    "readMore": "Xem chi tiết"
+  },
+  "process": {
+    "heading": "Cách chúng tôi làm việc",
+    "intro": "Nỗi lo lớn nhất khi thuê làm phần mềm là trả tiền xong rồi dự án treo. Bốn mốc dưới đây tồn tại để bạn luôn biết mình đang ở đâu và cầm được cái gì trong tay.",
+    "steps": {
+      "prefix": "Giai đoạn",
+      "discovery": {
+        "title": "Ngồi lại và nghe",
+        "body": "Một buổi để hiểu bạn đang chạy bằng gì và chỗ nào đang đau nhất. Miễn phí, không ràng buộc gì."
+      },
+      "scope": {
+        "title": "Chốt phạm vi và giá",
+        "body": "Bạn nhận bản mô tả việc sẽ làm, mốc thời gian và giá cố định. Không có khoản phát sinh nào không được bàn trước."
+      },
+      "build": {
+        "title": "Làm và cho xem hằng tuần",
+        "body": "Mỗi tuần bạn xem được bản chạy thật, không phải bản vẽ. Thấy sai hướng thì chỉnh ngay, không đợi đến cuối."
+      },
+      "handover": {
+        "title": "Bàn giao và bảo hành",
+        "body": "Bàn giao kèm mã nguồn, tài liệu và buổi hướng dẫn cho nhân viên. Bảo hành lỗi sau bàn giao — bạn không bị khoá vào chúng tôi."
+      },
+      "postHandover": {
+        "title": "Hỗ trợ sau bàn giao",
+        "body": "Mở rộng tính năng khi quy trình thay đổi, huấn luyện nhân viên mới, tài liệu luôn cập nhật — bạn không bị rơi giữa chừng."
+      }
+    },
+    "page": {
+      "title": "Quy trình làm việc",
+      "heading": "Bạn luôn biết mình đang ở đâu",
+      "highlight": "và cầm được thứ đã bàn giao",
+      "intro": "Dự án phần mềm hỏng hiếm khi vì lý do kỹ thuật. Nó hỏng vì hai bên hiểu khác nhau về việc phải làm, và tới khi phát hiện ra thì đã tiêu hết tiền. Quy trình dưới đây được dựng để phát hiện chuyện đó ở tuần thứ hai chứ không phải tháng thứ ba.",
+      "details": {
+        "discovery": {
+          "title": "Ngồi lại và nghe",
+          "duration": "1 buổi · miễn phí",
+          "body": "Chúng tôi hỏi bạn đang làm việc đó bằng cách nào, mỗi ngày mất bao nhiêu thời gian, và điều gì xảy ra khi làm sai. Không bàn công nghệ ở buổi này.",
+          "youGet": "Bạn nhận được: bản tóm tắt vấn đề theo cách hiểu của chúng tôi, để bạn xác nhận là chúng tôi hiểu đúng."
+        },
+        "scope": {
+          "title": "Chốt phạm vi và giá",
+          "duration": "3–5 ngày",
+          "body": "Chúng tôi liệt kê từng màn hình, từng luồng nghiệp vụ sẽ làm, kèm những thứ cố ý KHÔNG làm ở giai đoạn này. Phần \"không làm\" quan trọng ngang phần làm — nó là chỗ hầu hết tranh cãi phát sinh.",
+          "youGet": "Bạn nhận được: bản mô tả phạm vi, giá cố định, lịch bàn giao theo mốc."
+        },
+        "build": {
+          "title": "Làm và cho xem hằng tuần",
+          "duration": "Tuỳ dự án",
+          "body": "Cuối mỗi tuần bạn nhận một đường dẫn xem được bản đang chạy thật, trên máy tính hoặc điện thoại. Không phải ảnh chụp, không phải bản vẽ. Bạn bấm thử và nói chỗ nào sai.",
+          "youGet": "Bạn nhận được: bản chạy thật mỗi tuần, và quyền dừng dự án ở bất kỳ mốc nào đã bàn giao."
+        },
+        "handover": {
+          "title": "Bàn giao và bảo hành",
+          "duration": "1 tuần + thời gian bảo hành",
+          "body": "Chúng tôi chuyển giao mã nguồn, tài liệu kỹ thuật và toàn bộ quyền truy cập hạ tầng — đứng tên bạn, không đứng tên chúng tôi. Có buổi hướng dẫn trực tiếp cho nhân viên sẽ dùng hằng ngày.",
+          "youGet": "Bạn nhận được: mã nguồn, tài liệu, tài khoản quản trị, và bảo hành lỗi sau bàn giao."
+        },
+        "postHandover": {
+          "duration": "Khi cần"
+        }
+      },
+      "fearsHeading": "Ba điều bạn đang lo, và câu trả lời thẳng",
+      "fears": [
+        {
+          "q": "Làm giữa chừng bên bạn biến mất thì sao?",
+          "a": "Mỗi mốc bàn giao là một sản phẩm dùng được, không phải một phần dở dang. Bạn dừng ở mốc nào cũng cầm được thứ đã trả tiền, kèm mã nguồn của phần đó."
+        },
+        {
+          "q": "Tôi không rành kỹ thuật, làm sao biết mình có bị hét giá không?",
+          "a": "Giá chốt trước khi bắt đầu và không đổi trừ khi chính bạn yêu cầu thêm việc. Chúng tôi công khai khoảng giá theo loại dự án để bạn đối chiếu trước cả khi gặp chúng tôi."
+        },
+        {
+          "q": "Làm xong nhân viên không chịu dùng thì sao?",
+          "a": "Đây là rủi ro thật và nó không phải rủi ro kỹ thuật. Cách chúng tôi giảm nó: bám đúng cách họ đang làm việc thay vì bắt họ đổi, cho một hai người dùng thử từ giữa dự án, và hướng dẫn trực tiếp khi bàn giao."
+        }
+      ]
+    }
+  },
+  "pricing": {
+    "title": "Khoảng giá tham khảo",
+    "heading": "Chi phí theo phạm vi",
+    "highlight": "minh bạch ngay từ đầu"
+  },
+  "contact": {
+    "title": "Liên hệ",
+    "heading": "Nói cho chúng tôi biết bạn đang vướng ở đâu",
+    "intro": "Buổi trao đổi đầu miễn phí và không ràng buộc. Nếu việc của bạn không cần tới phần mềm, chúng tôi sẽ nói thẳng như vậy.",
+    "directHeading": "Muốn gọi luôn",
+    "directBody": "Giờ làm việc: thứ Hai đến thứ Sáu, 8h30–17h30.",
+    "responseNote": "Chúng tôi trả lời trong vòng một ngày làm việc.",
+    "form": {
+      "name": "Họ và tên",
+      "email": "Email",
+      "phone": "Số điện thoại",
+      "phoneOptional": "không bắt buộc",
+      "company": "Tên công ty",
+      "message": "Bạn đang cần giải quyết việc gì?",
+      "messageHint": "Mô tả ngắn cũng được — một hai câu về việc đang làm bạn mất thời gian nhất.",
+      "budget": "Ngân sách dự kiến",
+      "timeline": "Khi nào bạn muốn bắt đầu",
+      "consent": "Tôi đồng ý cho lptech lưu và sử dụng thông tin trên để liên hệ tư vấn về yêu cầu này.",
+      "consentNote": "Chúng tôi không dùng thông tin của bạn cho mục đích nào khác và không chia sẻ cho bên thứ ba. Bạn có thể yêu cầu xoá bất cứ lúc nào.",
+      "submit": "Gửi yêu cầu tư vấn",
+      "submitting": "Đang gửi…",
+      "successHeading": "Đã nhận được yêu cầu của bạn",
+      "successBody": "Chúng tôi sẽ liên hệ trong vòng một ngày làm việc. Nếu gấp, gọi trực tiếp cho nhanh.",
+      "errorGeneric": "Gửi không thành công. Bạn thử lại, hoặc gọi trực tiếp cho chúng tôi.",
+      "errorRateLimit": "Bạn vừa gửi một yêu cầu. Vui lòng thử lại sau ít phút."
+    },
+    "budgetOptions": {
+      "duoi-30-trieu": "Dưới 30 triệu",
+      "30-100-trieu": "30 – 100 triệu",
+      "100-300-trieu": "100 – 300 triệu",
+      "tren-300-trieu": "Trên 300 triệu",
+      "chua-ro": "Chưa rõ, cần tư vấn"
+    },
+    "timelineOptions": {
+      "cang-som-cang-tot": "Càng sớm càng tốt",
+      "1-3-thang": "Trong 1 – 3 tháng",
+      "3-6-thang": "Trong 3 – 6 tháng",
+      "dang-tim-hieu": "Đang tìm hiểu trước"
+    }
+  },
+  "quote": {
+    "title": "Nhận báo giá",
+    "heading": "Báo giá trong một ngày làm việc",
+    "intro": "Điền vào form dưới đây, chúng tôi gửi lại khoảng giá và thời gian dự kiến cho đúng việc của bạn. Không phải bảng giá chung — con số tính theo phạm vi bạn mô tả.",
+    "whatYouGet": "Bạn sẽ nhận được",
+    "items": [
+      "Khoảng giá cho đúng phạm vi bạn mô tả, không phải bảng giá chung",
+      "Thời gian dự kiến, chia theo từng mốc bàn giao",
+      "Danh sách những thứ nên làm trước và những thứ nên để sau"
+    ],
+    "noSpam": "Chúng tôi không gửi thư quảng cáo. Bạn nhận đúng báo giá đã yêu cầu."
+  },
+  "finalCta": {
+    "heading": "Bắt đầu bằng một cuộc trò chuyện, không phải một bản báo giá",
+    "body": "Kể cho chúng tôi nghe bạn đang vướng ở đâu. Nếu việc đó không cần tới phần mềm, chúng tôi sẽ nói thẳng như vậy.",
+    "primary": "Nhận tư vấn miễn phí",
+    "phone": "Hoặc gọi trực tiếp",
+    "zalo": "Zalo",
+    "email": "Email"
   },
   "footer": {
     "statement": "Bắt đầu bằng một cuộc trò chuyện, không phải một bản báo giá.",
     "privacy": "Chính sách bảo mật",
     "terms": "Điều khoản",
     "location": "Hà Nội · Việt Nam",
-    "copyright": "© {year} lptech"
+    "copyright": "© {year} lptech",
+    "legalEntity": "Công ty TNHH LPTech · MST: 0123456789 · 123 Đường ABC, Quận 1, TP. Hà Nội"
   }
 }

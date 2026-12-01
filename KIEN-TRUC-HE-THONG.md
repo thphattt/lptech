@@ -212,16 +212,19 @@ flowchart TB
 
 **Bảng ánh xạ slug** khai trong `src/i18n/routing.ts` — một nguồn sự thật duy nhất cho toàn bộ đường dẫn. **Cột EN khai sẵn ngay Phase 1 dù chưa có nội dung** — khai muộn nghĩa là lúc thêm `/en` phải đụng lại vào routing:
 
-| Route nội bộ | VI | EN |
-|---|---|---|
-| `/services` | `/vi/dich-vu` | `/en/services` |
-| `/services/[slug]` | `/vi/dich-vu/[slug]` | `/en/services/[slug]` |
-| `/case-studies` | `/vi/du-an` | `/en/case-studies` |
-| `/process` | `/vi/quy-trinh` | `/en/process` |
-| `/about` | `/vi/ve-chung-toi` | `/en/about` |
-| `/contact` | `/vi/lien-he` | `/en/contact` |
-| `/get-a-quote` | `/vi/bao-gia` | `/en/get-a-quote` |
-| `/blog` | `/vi/blog` | `/en/blog` |
+| Route nội bộ | VI | EN (Phase 2) | Phase 1? |
+|---|---|---|---|
+| `/services` | `/vi/dich-vu` | `/en/services` | ✓ |
+| `/services/[slug]` | `/vi/dich-vu/[slug]` | `/en/services/[slug]` | ✓ 4 trang |
+| `/case-studies` | `/vi/du-an` | `/en/case-studies` | ✓ |
+| `/pricing` | `/vi/bang-gia` | `/en/pricing` | ✓ |
+| `/contact` | `/vi/lien-he` | `/en/contact` | ✓ |
+| `/process` | `/vi/quy-trinh` | `/en/process` | hoãn — thành khối trên trang chủ |
+| `/about` | `/vi/ve-chung-toi` | `/en/about` | hoãn |
+| `/blog` | `/vi/blog` | `/en/blog` | hoãn — bật ngay sau launch |
+| `/get-a-quote` | `/vi/bao-gia` | `/en/get-a-quote` | hoãn — trùng vai với `/lien-he` |
+
+**Khai cả hàng đã hoãn ngay từ đầu.** `routing.ts` là nguồn sự thật cho URL; thêm route sau khi đã có thứ hạng thì rẻ, nhưng *đổi* route đã index thì đắt. Khai sẵn, chỉ chưa tạo file nội dung.
 
 **Ba luật cứng:**
 1. Middleware **không** redirect theo IP hay `Accept-Language` — chỉ gợi ý bằng banner. (Auto-redirect = bản VI không bao giờ được index.)

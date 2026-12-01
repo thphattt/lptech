@@ -1,10 +1,24 @@
 # Hệ thiết kế — Website lptech
 
-**Phiên bản:** 2.0 · 27/07/2026 · **Trạng thái: ĐÃ CHỐT** — chủ dự án duyệt ngày 27/07/2026
-**Token:** [tokens.css](./tokens.css) · **Xem thử:** [design-preview.html](./design-preview.html)
+**Phiên bản:** 2.1 · 27/07/2026
+**Trạng thái: CHỐT MỘT PHẦN** — chỉ **hero và navbar** là ràng buộc. Phần dưới fold là đề xuất, chưa chốt.
+**Token:** [tokens.css](./tokens.css)
 **Ràng buộc kỹ thuật:** [KIEN-TRUC-HE-THONG.md](./KIEN-TRUC-HE-THONG.md)
 
 > Nguồn sự thật cho phần nhìn. Mọi màu và mọi `font-family` gọi qua token trong `tokens.css`. Thiếu giá trị nào thì thêm token mới, đừng viết thẳng vào component.
+
+## Phạm vi khoá — cập nhật 28/07/2026
+
+| Mục | Phần | Trạng thái |
+|---|---|---|
+| 1 · 2 · 6bis | DNA gốc, bảng màu, nền Prism + scrim | **ĐÃ CHỐT** — ràng buộc |
+| 3 · 5 | Chữ, motion | **ĐÃ CHỐT** — token nền tảng, phần dưới fold cũng dùng chung |
+| 7 · 9 | Component, form, sàn responsive | **ĐÃ CHỐT** |
+| **4** | **Bố cục dưới fold** — lưới dịch vụ, quy trình, bảng giá, footer | **ĐỀ XUẤT, CHƯA CHỐT** |
+
+Hero và navbar là ràng buộc: không thay bằng "phương án tốt hơn", thấy vấn đề thì nêu ra và chờ quyết định.
+
+Phần dưới fold ở §4 là **một phương án để phản hồi, không phải luật** — sửa hoặc thay thoải mái. Hai điều duy nhất nó phải giữ: dùng chung bộ token trong `tokens.css`, và không tạo vệt sáng thứ hai ngoài hero.
 
 ---
 
@@ -105,10 +119,24 @@ Câu kiểm chuẩn, có đủ dấu khó: *"Ngoài đường phố, những chi
 
 ## 4. Bố cục
 
-**Hero:** `100svh`, căn giữa, video nền `object-fit: cover`, navbar pill nổi bên trên.
-**Nav (N5):** logo + 3 link (ẩn dưới 768px) + 2 hành động. `.liquid-glass` với `::before` viền gradient mask theo đúng spec.
-**Dưới fold:** lưới dịch vụ lệch trục — một ô rộng gấp đôi, không phải ba cột đều. Ba cột đều với icon phía trên là bố cục AI kinh điển.
-**Footer:** một câu tuyên ngôn + liên hệ + link pháp lý. Không dùng bốn cột link kèm hàng icon mạng xã hội.
+> **Mục này chưa chốt.** Hero và nav là ràng buộc; phần dưới fold là đề xuất — xem bảng phạm vi ở đầu file.
+
+**Hero — ĐÃ CHỐT:** `100svh`, căn giữa, nền Prism + scrim (§6bis), navbar pill nổi bên trên.
+**Nav (N5) — ĐÃ CHỐT:** logo + 3 link (ẩn dưới 768px) + 2 hành động. `.liquid-glass` với `::before` viền gradient mask theo đúng spec.
+
+**Dưới fold — đề xuất hiện tại**:
+
+| Phần | Archetype | Ghi chú |
+|---|---|---|
+| Tiêu đề section | S2 Hanging — nổi trong khoảng trống, không kẻ | Dùng gradient serif `--title-fill` để khớp hero |
+| Dịch vụ | F1 Bento — bốn ô lệch trục, web app custom chiếm 2×2 | Bốn ô đều nhau khiến dịch vụ vài trăm triệu đứng cạnh dịch vụ vài triệu và trông vô lý |
+| Quy trình | F4 Step sequence — số nằm trong dòng tiêu đề | Không dùng nhãn số riêng: nhiều eyebrow là dấu hiệu template |
+| Khoảng giá | F3 Tabular spec sheet, `tabular-nums` | Ô số để trống có nhãn cho tới khi có giá thật |
+| Footer | Ft5 Statement — một câu đóng trang | Không dùng bốn cột link kèm hàng icon mạng xã hội |
+
+Cách nó khớp hero: mượn viền gradient `mask-composite` của nav pill nhưng **bỏ `backdrop-filter`** — ngôn ngữ viền đi xuống, không phải kính lan ra. Chỉ ô web app custom dùng.
+
+**Hai luật dưới fold không được phá dù đổi bố cục:** nền đen phẳng, không có vệt sáng thứ hai ngoài hero · không fade-up theo scroll, trang phải đứng yên sau khi tải.
 
 ---
 
@@ -117,6 +145,20 @@ Câu kiểm chuẩn, có đủ dấu khó: *"Ngoài đường phố, những chi
 Đúng theo spec: navbar `y: -20 → 0` · tagline `y: 10 → 0` trễ 100ms · heading `y: 20 → 0` trong 1000ms · CTA trễ 400ms · link video trễ 800ms. Easing `cubic-bezier(0.16, 1, 0.3, 1)` cho tất cả. Nút ↔ form đổi bằng `scale 0.95 → 1` trong 200ms.
 
 **Chỉ chạy một lần khi tải.** Không fade-up theo scroll ở các section dưới — trang phải đứng yên sau khi vào.
+
+**Một ngoại lệ, chốt 28/07/2026: nav đổi dạng theo scroll.** Vào trang là thanh ngang hết bề rộng, trong suốt; cuộn quá 80px thì co thành pill liquid glass dính đầu màn hình. Đây không phải vi phạm luật trên: luật đó nhắm vào hiệu ứng trang trí làm nội dung nhảy khi người ta đang đọc, còn nav là chỉ báo điều hướng và nó không làm xê dịch dòng chữ nào. Ngoại lệ chỉ áp cho nav — section vẫn không được có animation theo scroll.
+
+Nav dùng `position: fixed`, **không phải `sticky`**, và phải nằm ngoài khối hero. Lý do cứng: khối hero có `overflow: hidden` để cắt lớp Prism, mà `sticky` chết dưới bất kỳ ancestor nào có overflow ẩn. Đưa nav trở vào trong hero là hỏng, và hỏng im lặng.
+
+**Pill thu gọn dùng bộ token riêng `--glass-*-nav`, không dùng `--glass-fill-pill`.** Nó phải đọc được trên *cả hai* nền: Prism trong hero và đen phẳng dưới fold. Nền đen phẳng là ca khó — kính mờ không có gì phía sau để làm sáng. Ba khác biệt, mỗi cái chữa một triệu chứng:
+
+| Token | Giá trị | Chữa gì |
+|---|---|---|
+| `--glass-fill-nav` | 7% trắng | Ở 4% pill tan vào nền đen |
+| `--glass-edge-nav` | viền liên tục 12% | Viền gradient của `.liquid-glass` sáng ở mép trên/dưới nhưng **bằng 0 ở khoảng giữa 40–60%** — mà trên hình pill khoảng giữa chính là hai cạnh trái phải. Một mình nó làm pill đứt ở hai bên |
+| `--glass-blur-nav` | 24px | Ở 16px chữ của section cuộn qua phía sau còn hiện thành vệt xám, đọc nav bị rối |
+
+Khi chuyển dạng, trạng thái mở phải khai **đủ ba lớp shadow trong suốt** chứ không dùng `box-shadow: none` — danh sách shadow chỉ nội suy mượt khi hai đầu cùng số lớp.
 
 `prefers-reduced-motion: reduce` rút mọi thời lượng về ~1ms, bỏ trượt, và placeholder hiện thẳng thay vì gõ từng ký tự.
 
@@ -274,4 +316,4 @@ Cân nhắc trước khi thêm framer-motion: hero chỉ có bốn phần tử v
 
 ## Phụ lục — nội dung trong bản xem thử là tạm
 
-Chữ trong `design-preview.html` là văn bản mẫu, tồn tại để chứng minh font và hệ màu chạy đúng. Thay bằng nội dung thật sau khi xong bài tập định vị ở mục 2.1 của `KE-HOACH-DU-AN.md`.
+Chữ trong các section dưới fold là văn bản mẫu, tồn tại để chứng minh font và hệ màu chạy đúng. Thay bằng nội dung thật sau khi xong bài tập định vị ở mục 2.1 của `KE-HOACH-DU-AN.md`.

@@ -3,7 +3,8 @@
 **Ngày lập:** 27/07/2026
 **Người thực hiện:** Phat (tự phát triển)
 **Thị trường:** Việt Nam — Phase 1 chỉ tiếng Việt, hạ tầng i18n giữ sẵn cho EN ở Phase 2
-**Mục tiêu:** Thu hút khách hàng (lead gen) · Xây uy tín thương hiệu · SEO & content marketing
+**Mục tiêu:** Thu hút khách hàng (lead gen) · Xây uy tín thương hiệu · SEO
+**Phạm vi:** website marketing gọn — **thu hẹp ngày 27/07/2026**, xem mục 3
 
 ---
 
@@ -11,16 +12,24 @@
 
 Website không phải là "brochure online". Nó là một cỗ máy chuyển đổi: người lạ → người quan tâm → cuộc hẹn tư vấn. Mọi quyết định thiết kế và nội dung phía dưới đều phục vụ chuỗi này.
 
-### KPI cam kết (đo sau 6 tháng kể từ ngày launch)
+### KPI — đã hạ theo phạm vi thu gọn 27/07/2026
+
+Cắt blog khỏi launch nghĩa là cắt cỗ máy traffic dài hạn. Giữ nguyên mốc cũ thì tự lừa mình. Số dưới đây là bản đã hạ, tính cho một site 8 URL không có blog:
 
 | Chỉ số | Mốc tháng 3 | Mốc tháng 6 | Cách đo |
 |---|---|---|---|
-| Organic traffic / tháng | 300–500 phiên | 1.500–2.500 phiên | Google Search Console |
-| Từ khóa top 10 Google | 5–10 từ | 25–40 từ | GSC / Ahrefs free |
-| Lead qualified / tháng | 3–5 | 10–15 | Form submit + email |
+| Organic traffic / tháng | 80–150 phiên | 400–800 phiên | Google Search Console |
+| Từ khóa top 10 Google | 2–5 từ | 8–15 từ | GSC / Google Keyword Planner |
+| Lead qualified / tháng | 2–4 | 6–10 | Form submit + email |
 | Tỷ lệ chuyển đổi trang dịch vụ | ≥ 2% | ≥ 3,5% | GA4 event |
 | Lighthouse Performance (mobile) | ≥ 90 | ≥ 90 | PageSpeed Insights |
 | Core Web Vitals | Pass toàn bộ | Pass toàn bộ | GSC Core Web Vitals |
+
+**Mốc cũ (1.500–2.500 phiên tháng 6) giả định có blog chạy từ ngày đầu.** Không có blog thì traffic đến gần như chỉ từ bốn trang dịch vụ và trang bảng giá. Đó là traffic ít nhưng ý định mua cao — nên chỉ tiêu lead không tụt tương ứng với traffic.
+
+**Đổi lại, bạn ra mắt sớm hơn 3 tuần.** Với một người làm part-time, ba tuần đó đáng giá hơn phần traffic chênh lệch — vì site chưa launch thì tạo ra đúng 0 lead.
+
+Muốn lấy lại mốc cũ: bật blog ngay tuần đầu sau launch, 2 bài/tháng. Nội dung đã liệt kê ở mục 4.3.
 
 **Định nghĩa "lead qualified":** có tên công ty thật + mô tả nhu cầu ≥ 1 câu + ngân sách hoặc timeline. Form phải bắt được 3 thông tin này, nếu không thì chỉ đếm được số spam.
 
@@ -73,41 +82,44 @@ Trục thứ hai thường dễ hơn cho công ty mới, vì nó không cần b�
 2. **Công khai khoảng giá.** Gần như mọi đối thủ trong nước giấu giá sau câu "liên hệ để được báo giá". Đưa khoảng giá theo loại dự án — dù rộng — vừa tạo tin cậy vừa lọc lead không đủ ngân sách trước khi bạn mất thời gian gặp mặt.
 3. **Ảnh và case study phải rất "đời".** Giao diện site là tối, serif, kính mờ — ngôn ngữ của sản phẩm công nghệ cao cấp. Nội dung phải kéo lại bằng ảnh thật, tên công ty thật, con số thật, nếu không chủ DN sẽ thấy đẹp mà không thấy "dành cho mình".
 
-## 3. Sitemap
+## 3. Sitemap — bản thu gọn
+
+Chốt ngày 27/07/2026: đây là **website marketing**, không phải cổng thông tin. Mục tiêu là làm cho người lạ tin đủ để bấm gửi form. Mọi trang không phục vụ việc đó bị đẩy sang sau launch.
 
 ```
 /vi/                       Trang chủ
-/vi/dich-vu                Tổng quan dịch vụ
-  /vi/dich-vu/[slug]       Chi tiết từng dịch vụ (4 trang)
-/vi/du-an                  Case study
-  /vi/du-an/[slug]         Chi tiết case study
-/vi/quy-trinh              Cách chúng tôi làm việc
+/vi/dich-vu/[slug]         4 trang, mỗi dịch vụ một trang
+/vi/du-an                  Case study — danh sách + chi tiết
 /vi/bang-gia               Khoảng giá theo loại dự án
-/vi/ve-chung-toi           Về công ty + đội ngũ
-/vi/blog                   Blog
-  /vi/blog/[slug]          Bài viết
-/vi/lien-he                Liên hệ + form + Zalo + điện thoại
-/vi/bao-gia                Landing page nhận báo giá
-/vi/tuyen-dung             Careers  (Phase 2)
+/vi/lien-he                Form + điện thoại + Zalo
 
 Phụ trợ: /chinh-sach-bao-mat  /dieu-khoan  /sitemap.xml  /robots.txt  /404
 ```
 
-**Phase 1 chỉ có nhánh `/vi`.** Prefix `/vi` vẫn giữ ngay từ đầu — không đặt tiếng Việt ở gốc rồi sau này chuyển, vì đổi cấu trúc URL sau khi đã có thứ hạng là mất hết. Nhánh `/en` thêm ở Phase 2 chỉ là thêm file nội dung, không đụng vào routing.
+**Đã cắt khỏi launch**, không phải cắt vĩnh viễn:
 
-Trang `/vi/bang-gia` là trang mới thêm sau khi chốt định vị. Nó tồn tại vì nỗi sợ lớn nhất của khách là bị hét giá, và vì gần như không đối thủ nào trong nước dám công khai.
+| Trang | Vì sao hoãn | Khi nào làm |
+|---|---|---|
+| `/blog` | Máy SEO dài hạn, nhưng không ra lead trong 3 tháng đầu | Ngay sau launch, 2 bài/tháng |
+| `/quy-trinh` | Gộp thành một khối trên trang chủ là đủ | Tách ra khi nội dung dài quá một màn |
+| `/ve-chung-toi` | Công ty mới, chưa có đội ngũ và cột mốc để kể | Khi có 3+ người và 3+ dự án |
+| `/bao-gia` | Trùng vai với `/lien-he` | Chỉ tách khi cần landing page riêng cho quảng cáo |
+| `/tuyen-dung` | Chưa tuyển | Khi bắt đầu tuyển thật |
+
+**Một trang KHÔNG được cắt: bốn trang dịch vụ riêng biệt.** Gộp bốn dịch vụ vào một trang thì trang đó cạnh tranh cho bốn ý định tìm kiếm khác nhau và không thắng cái nào. Mỗi trang là một file MDX — rẻ về công sức, mà đó chính là chỗ kiếm thứ hạng.
+
+**Trang chủ gánh thêm việc** sau khi cắt: khối quy trình và khối giới thiệu ngắn giờ nằm trên trang chủ thay vì có trang riêng.
 
 ### 3.1 Nội dung từng trang trọng yếu
 
-**Trang chủ** — 7 khối theo thứ tự:
+**Trang chủ** — 6 khối, gánh luôn phần quy trình và giới thiệu sau khi thu gọn sitemap:
 
-1. **Hero**: 1 câu nói rõ làm gì cho ai (không dùng "Giải pháp công nghệ toàn diện" — vô nghĩa), 1 CTA chính + 1 CTA phụ, ảnh/hình minh họa sản phẩm thật.
-2. **Logo khách hàng / con số**: 3–4 số thật (số dự án, số năm, số dev, uptime). Nếu công ty mới, dùng số thật nhỏ còn hơn số giả to.
-3. **Dịch vụ**: 4–6 thẻ, mỗi thẻ 1 dòng mô tả kết quả (không mô tả công nghệ).
-4. **Case study nổi bật**: 2–3 dự án, mỗi cái có 1 metric ("giảm 40% thời gian xử lý đơn").
-5. **Quy trình**: 4–5 bước, giải tỏa nỗi sợ "dự án bỏ dở".
-6. **Testimonial**: tên thật + chức danh + công ty + ảnh. Testimonial ẩn danh gần như vô giá trị.
-7. **CTA cuối**: form ngắn hoặc nút đặt lịch.
+1. **Hero**: một câu nói rõ làm gì cho ai. Không dùng "Giải pháp công nghệ toàn diện" — vô nghĩa.
+2. **Dịch vụ**: bốn thẻ, mỗi thẻ một dòng kết quả, dẫn sang trang chi tiết. Web app custom có trọng lượng lớn hơn.
+3. **Case study nổi bật**: hai dự án, mỗi cái một con số thật.
+4. **Quy trình**: bốn bước, giải tỏa nỗi sợ "dự án bỏ dở". Đây là khối thay cho trang `/quy-trinh` đã cắt.
+5. **Ai đứng sau**: hai ba câu về người làm, thay cho trang `/ve-chung-toi` đã cắt. Với công ty một người thì thành thật lại là lợi thế — khách biết chính xác ai nghe máy.
+6. **CTA cuối**: form ngắn dẫn sang `/lien-he`.
 
 **Trang dịch vụ chi tiết** (đây là trang kiếm SEO chính):
 Vấn đề khách gặp → Chúng tôi giải quyết thế nào → Case study liên quan → **Khoảng giá và thời gian** → FAQ (5–7 câu, có schema FAQPage) → CTA.
@@ -315,67 +327,48 @@ Tránh các dấu hiệu template hóa: gradient tím-xanh mặc định, hình 
 
 ---
 
-## 7. Roadmap triển khai
+## 7. Roadmap — bản thu gọn
 
-Ước tính cho **1 người làm part-time ~15–20 giờ/tuần**. Làm full-time thì nén còn khoảng 4–5 tuần.
+Ước tính cho **một người part-time ~15–20 giờ/tuần**. Sau khi cắt sitemap còn 8 URL, lộ trình rút từ 7 tuần xuống **4 tuần**.
 
 ### Sprint 0 — Nền tảng (Tuần 1)
-- [ ] Hoàn thành bài tập định vị (mục 2.1) và viết ra 2 chân dung khách hàng
-- [ ] Nghiên cứu từ khóa: lập bảng 30–50 từ khóa, gán trang đích
-- [ ] Đăng ký domain, cấu hình DNS, tạo Google Workspace email
-- [ ] Khởi tạo repo Next.js 16 + TypeScript + Tailwind + next-intl
-- [ ] Chốt design tokens, wireframe 4 trang chính
-- **Deliverable:** repo chạy được `/vi`, deploy preview lên Vercel
+- [ ] Trả lời câu 2 và 3 của bài định vị (mục 2.1) — **làm trước khi code**
+- [ ] Chốt khoảng giá cho bốn dịch vụ. Không có số này thì `/bang-gia` vô nghĩa
+- [ ] Nghiên cứu từ khóa: 20–30 từ, gán trang đích
+- [ ] Domain, DNS, email doanh nghiệp
+- [ ] Khởi tạo Next.js 16 + TypeScript + Tailwind + next-intl, chạy được `/vi`
+- [ ] `lib/seo.ts`, `lib/env.ts`, `i18n/routing.ts`, ESLint boundaries
+- **Deliverable:** repo deploy được lên Vercel, khung SEO đã đúng
 
-### Sprint 1 — Khung và trang chủ (Tuần 2–3)
-- [ ] Layout, Nav, Footer. Bộ khung i18n dựng sẵn nhưng chưa có language switcher — chỉ một locale
-- [ ] Thư viện component cơ bản (Button, Card, Section, Input)
-- [ ] Hoàn thiện trang chủ đủ 7 khối
-- [ ] Hệ thống SEO: `generateMetadata`, hreflang helper, sitemap.ts, robots.ts, JSON-LD Organization
-- **Deliverable:** trang chủ hoàn chỉnh, Lighthouse ≥ 90
+### Sprint 1 — Trang chủ và dịch vụ (Tuần 2)
+- [ ] Layout, nav, footer theo DNA đã chốt
+- [ ] Trang chủ đủ 6 khối
+- [ ] Pipeline MDX + 4 trang dịch vụ, nội dung thật
+- [ ] JSON-LD: Organization, Service, FAQPage
+- **Deliverable:** phần kiếm SEO đã xong, Lighthouse ≥ 90
 
-### Sprint 2 — Dịch vụ và quy trình (Tuần 4)
-- [ ] Pipeline MDX: đọc file, render, tạo route động
-- [ ] Trang tổng quan dịch vụ + 4 trang chi tiết
-- [ ] Trang `/bang-gia` — khoảng giá theo loại dự án
-- [ ] Trang Quy trình
-- [ ] JSON-LD Service + FAQPage
-- **Deliverable:** toàn bộ nhánh dịch vụ hoạt động, nội dung thật (không lorem ipsum)
+### Sprint 2 — Bằng chứng và chuyển đổi (Tuần 3)
+- [ ] Trang `/du-an` + 2–3 case study viết đầy đủ
+- [ ] Trang `/bang-gia` với số thật
+- [ ] Trang `/lien-he`: Server Action + Resend + Turnstile + rate limit + checkbox đồng ý
+- **Deliverable:** đường dẫn từ người lạ tới lead chạy end-to-end
 
-### Sprint 3 — Case study và giới thiệu (Tuần 5)
-- [ ] Trang danh sách + chi tiết case study, có filter theo ngành/công nghệ
-- [ ] Viết 3 case study đầy đủ theo khung Problem–Approach–Result
-- [ ] Trang Về chúng tôi + đội ngũ
-- **Deliverable:** bằng chứng năng lực đã lên site
-
-### Sprint 4 — Chuyển đổi và blog (Tuần 6)
-- [ ] Trang Liên hệ: form (Server Action + Resend + Turnstile + rate limit), bản đồ, Zalo/WhatsApp
-- [ ] Nút gọi và Zalo hiển thị rõ trên mobile — đối tượng này gọi điện chứ ít đặt lịch
-- [ ] Landing page `/bao-gia` và `/get-a-quote`
-- [ ] Blog: danh sách, chi tiết, tag, RSS
-- [ ] Viết 4 bài blog đầu tiên
-- **Deliverable:** đường dẫn chuyển đổi hoạt động end-to-end, có email về hộp thư
-
-### Sprint 5 — Đánh bóng và launch (Tuần 7)
-- [ ] Kiểm accessibility: điều hướng bàn phím, focus ring, alt text, aria-label, contrast
-- [ ] Tối ưu hiệu năng: audit bundle, lazy-load, preload font
-- [ ] Test responsive: 360px / 768px / 1280px / 1920px
-- [ ] Test cross-browser: Chrome, Safari (iOS), Firefox, Edge
-- [ ] Trang pháp lý: chính sách bảo mật, điều khoản, cookie consent
-- [ ] Trang 404 và 500 tùy chỉnh
-- [ ] Cài GA4, GSC, submit sitemap; thiết lập goal/event cho form submit
-- [ ] Rà soát chính tả toàn bộ nội dung, đọc to một lượt để bắt câu lủng củng
+### Sprint 3 — Đánh bóng và launch (Tuần 4)
+- [ ] Accessibility: bàn phím, focus ring, alt text, contrast
+- [ ] Responsive 320 / 375 / 414 / 768px
+- [ ] Cross-browser: Chrome, Safari iOS, Firefox, Edge
+- [ ] Trang pháp lý: chính sách bảo mật, điều khoản
+- [ ] 404, 500
+- [ ] GA4, Search Console, submit sitemap, event cho form submit
+- [ ] Đọc to toàn bộ nội dung một lượt để bắt câu lủng củng
 - **Deliverable:** production launch
 
-### Sprint 6 — Sau launch (Tuần 8 trở đi, việc định kỳ)
-- [ ] Đăng ký Google Business Profile
-- [ ] Đăng ký các sàn/thư mục trong nước và hội nhóm ngành mà khách của bạn thật sự có mặt
-- [ ] LinkedIn company page, đăng lại nội dung blog
-- [ ] Theo dõi GSC hàng tuần: từ khóa nào lên trang 2 → tối ưu trang đó
-- [ ] 2 bài blog/tháng
-- [ ] Mỗi dự án hoàn thành → 1 case study mới
-
----
+### Sau launch — việc định kỳ
+- [ ] **Tuần đầu tiên: bật blog.** Đây là thứ kéo lại phần traffic đã hy sinh
+- [ ] 2 bài/tháng theo danh sách ở mục 4.3
+- [ ] Google Business Profile
+- [ ] Mỗi thứ Hai một giờ xem GSC: từ khóa nào lên trang 2 thì tối ưu trang đó
+- [ ] Mỗi dự án hoàn thành → một case study mới
 
 ## 8. Chi phí ước tính
 

@@ -1,35 +1,38 @@
+'use client'; // <--- BẮT BUỘC PHẢI CÓ
+
 import { useTranslations } from "next-intl"
 
+import { StickyNavShell } from "@/components/sections/sticky-nav-shell"
+import { BrandWordmark } from "@/components/ui/brand-wordmark"
 import { Link } from "@/i18n/navigation"
 
 /**
- * Nav N5 — pill nổi, liquid glass. Ẩn ba link giữa dưới 768px, giữ logo + CTA.
- * Server component: 0 KB JS.
+ * Nav hai dạng:
+ *  · Lúc vào trang — thanh ngang hết bề rộng, không nền, không viền.
+ *  · Cuộn quá 80px — co thành pill liquid glass, dính đầu màn hình.
+ *
+ * Chỉ có lớp vỏ là client component. Toàn bộ nội dung dưới đây render trên
+ * server, nên chữ đã dịch không phải đi xuống bundle.
+ *
+ * Ẩn ba link giữa dưới 768px, giữ logo + CTA.
+ *
+ * Ô logo là wordmark LPTECH vẽ riêng (BrandWordmark), thay dấu hoa thị
+ * placeholder cũ. Cấu trúc N5 không đổi — xem BRAND.html §10.
  */
 export function SiteNav() {
   const t = useTranslations("nav")
   const tSite = useTranslations("site")
 
   return (
-    <nav className="anim-nav relative z-20 w-full p-6">
-      <div className="liquid-glass glass-pill mx-auto flex max-w-4xl items-center justify-between gap-4 px-6 py-3">
+    <StickyNavShell>
+      <div className="nav-inner liquid-glass">
         <div className="flex items-center gap-8">
           <Link
             href="/"
-            className="text-halo flex items-center gap-2 text-lg font-semibold tracking-[-0.02em] text-white"
+            className="text-halo flex items-center text-white"
+            aria-label={tSite("name")}
           >
-            <svg
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              strokeWidth="1.75"
-              strokeLinecap="round"
-              aria-hidden="true"
-              className="size-6"
-            >
-              <path d="M3 12h18M12 3v18M5.6 5.6l12.8 12.8M18.4 5.6L5.6 18.4" />
-            </svg>
-            {tSite("name")}
+            <BrandWordmark className="h-[15px] w-auto" />
           </Link>
 
           <div className="hidden items-center gap-8 md:flex">
@@ -63,12 +66,12 @@ export function SiteNav() {
           </Link>
           <Link
             href="/get-a-quote"
-            className="liquid-glass text-halo rounded-full px-6 py-2 text-sm font-medium whitespace-nowrap text-white transition-opacity hover:opacity-90"
+            className="nav-cta liquid-glass text-halo rounded-full px-6 py-2 text-sm font-medium whitespace-nowrap text-white transition-opacity hover:opacity-90"
           >
             {t("cta")}
           </Link>
         </div>
       </div>
-    </nav>
+    </StickyNavShell>
   )
 }

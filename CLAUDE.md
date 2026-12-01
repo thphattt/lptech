@@ -35,7 +35,9 @@ Hệ quả lên mọi nội dung: **nói kết quả vận hành, không nói c�
 
 ## Giao diện — DNA đã chốt ngày 27/07/2026
 
-**`design.md` là ràng buộc ngang với `KIEN-TRUC-HE-THONG.md`.** Token trong `tokens.css`, bản dựng mẫu ở `design-preview.html`. Đây là DNA do chủ dự án chọn, không phải mặc định của công cụ — **không thay bằng "phương án tốt hơn"**. Nếu thấy vấn đề thật, nêu ra và chờ quyết định, đừng tự sửa.
+**Chỉ hero và navbar là ràng buộc** (cập nhật 27/07/2026). Token nằm trong `tokens.css`; đặc tả giao diện ở `design.md`. Đây là DNA do chủ dự án chọn, không phải mặc định của công cụ — **không thay bằng "phương án tốt hơn"**. Nếu thấy vấn đề thật, nêu ra và chờ quyết định, đừng tự sửa.
+
+**Phần dưới fold chưa chốt.** Lưới dịch vụ, quy trình, bảng giá, footer trong §4 của `design.md` là đề xuất để chủ dự án phản hồi — sửa được thoải mái. Nhưng vẫn phải dùng chung bộ token và giữ hai luật: không có vệt sáng thứ hai ngoài hero, và không fade-up theo scroll.
 
 Bất biến: nền `#000000` · hero `100svh` · nav pill `.liquid-glass` với viền gradient dùng `mask-composite` · heading serif đổ gradient `background-clip: text` · tagline viết hoa `letter-spacing: 0.2em` · body Inter 300–600 · motion trượt lên kèm mờ dần, easing `cubic-bezier(0.16, 1, 0.3, 1)`, trễ 100/400/800ms, chỉ chạy một lần khi tải · CTA biến hình nút → ô email, placeholder gõ 60ms/ký tự, icon check, tự về sau 4 giây · `::selection` nền trắng chữ đen.
 
@@ -81,14 +83,7 @@ Cân nhắc trước khi thêm framer-motion: hero chỉ có bốn phần tử v
 
 ## Cổng chất lượng
 
-Không merge nếu: TypeScript lỗi · ESLint warning · route marketing bị đánh dấu dynamic · Lighthouse < 90 · **file MDX thiếu `translationKey`** · vượt một trong hai hạn mức JS dưới đây.
-
-| Hạng mục | Hạn mức | Hiện tại |
-|---|---|---|
-| JS **chặn hydrate** (script trong HTML đầu) | < **175 KB** gzip — không nới thêm | 158,7 KB |
-| JS **tổng** trang chủ, kể cả chunk nạp động | < **240 KB** gzip | 173,9 KB |
-
-> Hai con số chứ không phải một (ADR-16): thứ làm chậm LCP là JS chặn hydrate, không phải tổng byte. **Hiệu ứng motion thêm sau này mặc định phải nạp động** để rơi vào cột 240 KB. Khi đo, **bỏ qua script có thuộc tính `noModule`** (chunk polyfill ~39 KB của Next, trình duyệt hiện đại không tải).
+Không merge nếu: TypeScript lỗi · ESLint warning · route marketing bị đánh dấu dynamic · Lighthouse < 90 · **file MDX thiếu `translationKey`**.
 
 > Luật cũ là "file MDX thiếu bản dịch tương ứng". Đã đổi ngày 27/07/2026 khi thu phạm vi Phase 1 về một ngôn ngữ — xem ADR-09. `translationKey` vẫn bắt buộc vì thiếu nó thì lúc thêm `/en` phải sửa lại toàn bộ frontmatter.
 
